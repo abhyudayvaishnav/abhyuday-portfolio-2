@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b09">
+<meta name="description" content="Abhyuday Narayan Vaishnav — Computer Science student exploring AI, machine learning, software development and robotics.">
+<title>Abhyuday Narayan Vaishnav — Aspiring AI Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090b09;--surface:#101410;--surface2:#151b14;--line:#293128;--ink:#eef3eb;--muted:#a0aa9d;--soft:#737f70;--accent:#b9ff66;--accent2:#d7ffad;--mono:"DM Mono",monospace;--sans:"Manrope",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(185,255,102,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(185,255,102,.035) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(to bottom,black,transparent 83%)}
+a{color:inherit;text-decoration:none}.shell{width:min(1080px,calc(100% - 48px));margin-inline:auto}
+::selection{background:var(--accent);color:#10150b}
+.intro-screen{position:fixed;inset:0;z-index:100;background:#090b09;display:flex;align-items:center;justify-content:center;transition:opacity .8s ease,visibility .8s ease}
+.intro-screen:before{content:"";position:absolute;inset:0;opacity:.25;background:linear-gradient(rgba(185,255,102,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(185,255,102,.06) 1px,transparent 1px);background-size:55px 55px}
+.intro-screen.exit{opacity:0;visibility:hidden;pointer-events:none}.intro-inner{position:relative;text-align:center;width:min(600px,calc(100% - 40px))}
+.intro-mark{font-weight:800;font-size:clamp(85px,18vw,160px);letter-spacing:-.12em;color:transparent;-webkit-text-stroke:1px var(--accent);line-height:1;margin:0 30px 26px 0}
+.intro-overline{font:11px var(--mono);letter-spacing:2px;color:var(--muted);text-transform:uppercase}.hold-button{margin-top:30px;position:relative;overflow:hidden;border:1px solid #536847;background:#11170f;color:var(--ink);border-radius:100px;padding:16px 27px;min-width:235px;font:11px var(--mono);letter-spacing:1px;cursor:pointer;touch-action:none}
+.hold-button:before{content:"";position:absolute;inset:0;width:0;background:var(--accent);transition:width .9s linear;z-index:0}.hold-button.is-holding:before{width:100%}.hold-button span{position:relative;z-index:1;mix-blend-mode:normal}.hold-button.is-holding span{color:#10150b}
+.skip-intro{display:block;margin:19px auto 0;background:none;border:0;color:var(--soft);font:10px var(--mono);cursor:pointer}.skip-intro:hover{color:var(--accent)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.075);position:relative;z-index:10}
+.brand{font-weight:800;letter-spacing:-1px;font-size:19px}.brand span{color:var(--accent)}.nav-links{display:flex;align-items:center;gap:25px;font:10px var(--mono);letter-spacing:.4px;color:#bec8ba}.nav-links a{transition:color .2s}.nav-links a:hover{color:var(--accent)}
+.nav-right{display:flex;align-items:center;gap:16px}.menu-button{display:none;background:none;border:1px solid var(--line);border-radius:7px;color:var(--ink);padding:9px 12px;font:10px var(--mono)}
+.hero{min-height:590px;display:flex;align-items:center;padding:87px 0 90px}.hero-main{max-width:820px}.eyebrow{display:flex;align-items:center;gap:10px;font:11px var(--mono);letter-spacing:1.4px;color:var(--accent);text-transform:uppercase}.pulse{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px #b9ff6680}
+h1{font-size:clamp(53px,9.1vw,105px);letter-spacing:-.075em;line-height:.98;margin:25px 0 20px;font-weight:800}.hero h1 .name-accent{color:var(--accent)}.hero-subtitle{font-size:clamp(17px,2.3vw,23px);letter-spacing:-.7px;color:#dce5d8;margin:0 0 12px}.hero-copy{max-width:650px;font-size:14px;line-height:1.9;color:var(--muted);margin:0}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:29px}.button{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:6px;border:1px solid var(--line);font:10px var(--mono);letter-spacing:.5px;transition:.2s}.button.primary{background:var(--accent);border-color:var(--accent);color:#11170d;font-weight:500}.button:hover{transform:translateY(-3px);border-color:var(--accent)}.hero-meta{display:flex;gap:25px;flex-wrap:wrap;margin-top:50px;color:var(--soft);font:10px var(--mono);text-transform:uppercase;letter-spacing:.5px}.hero-meta span{display:flex;gap:8px;align-items:center}.hero-meta b{color:var(--accent);font-weight:400}
+.section{padding:78px 0;border-top:1px solid rgba(255,255,255,.07)}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:25px;margin-bottom:30px}.section-number{font:11px var(--mono);color:var(--accent);letter-spacing:1px}.section-title{font-size:clamp(30px,5vw,48px);letter-spacing:-.065em;margin:9px 0 0;line-height:1.05}.section-description{max-width:355px;margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:34px}.about-text{font-size:14px;line-height:2;color:#c0cabe;margin:0;max-width:650px}.about-text strong{color:var(--accent);font-weight:600}.facts{border-top:1px solid var(--line)}.fact{display:grid;grid-template-columns:105px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:11px}.fact .label{color:var(--soft);font:10px var(--mono);text-transform:uppercase}.fact .value{color:#d7dfd3}
+.work-intro{font-size:13px;color:var(--muted);line-height:1.8;margin:-7px 0 24px}.work-card{border:1px solid #34402f;background:linear-gradient(135deg,#121810,#0e120e);border-radius:10px;padding:25px;display:grid;grid-template-columns:55px 1fr;gap:18px}.work-index{font:12px var(--mono);color:var(--accent)}.work-card h3{font-size:19px;letter-spacing:-.6px;margin:0 0 8px}.work-card p{color:var(--muted);font-size:12px;line-height:1.8;margin:0;max-width:720px}.work-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.tag{border:1px solid #3a4834;border-radius:3px;padding:5px 8px;color:#c5d0bf;font:9px var(--mono)}
+.focus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.focus-card{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:21px;min-height:168px;transition:border .2s,transform .2s}.focus-card:hover{border-color:#6f914b;transform:translateY(-4px)}.focus-number{color:var(--accent);font:10px var(--mono)}.focus-card h3{font-size:16px;margin:23px 0 8px;letter-spacing:-.3px}.focus-card p{font-size:11px;line-height:1.8;color:var(--muted);margin:0}
+.skill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.skill-chip{border:1px solid var(--line);padding:8px 11px;border-radius:4px;background:#111610;font:10px var(--mono);color:#d6dfd1}
+.profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.profile-card{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:20px;min-height:190px;display:flex;flex-direction:column;transition:.2s}.profile-card:hover{border-color:#6a8e45;transform:translateY(-4px)}.profile-top{display:flex;justify-content:space-between;align-items:center}.profile-mark{font:13px var(--mono);color:var(--accent);border:1px solid #3d5034;border-radius:5px;padding:7px}.profile-arrow{color:var(--soft)}.profile-card h3{font-size:15px;margin:18px 0 4px}.profile-handle{font:10px var(--mono);color:var(--muted)}.profile-stat{margin-top:auto;padding-top:18px;font-size:11px;color:var(--muted)}.profile-stat strong{font-size:25px;letter-spacing:-1px;color:var(--ink);display:block;margin-bottom:3px}.profile-stat em{font:9px var(--mono);color:var(--accent);font-style:normal;text-transform:uppercase}.live-label{font:9px var(--mono);color:var(--accent);margin-top:12px;min-height:13px}
+.open-source{display:grid;grid-template-columns:.8fr 1.2fr;gap:25px}.open-source-copy{font-size:13px;color:var(--muted);line-height:1.9;margin:0}.repo-list{border-top:1px solid var(--line)}.repo-item{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 0;border-bottom:1px solid var(--line)}.repo-name{font-size:12px;color:#e1e9dc}.repo-meta{font:9px var(--mono);color:var(--soft);margin-top:4px}.repo-link{color:var(--accent);font:10px var(--mono);white-space:nowrap}.repo-status{color:var(--muted);font-size:11px;line-height:1.7;padding:15px 0}
+.contact-box{border:1px solid #35452f;background:linear-gradient(120deg,#131a10,#0d110d);border-radius:10px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:25px}.contact-box h2{font-size:clamp(25px,4vw,39px);letter-spacing:-.06em;margin:10px 0}.contact-box p{font-size:12px;line-height:1.8;color:var(--muted);max-width:420px}.terminal{background:#0a0e09;border:1px solid #293526;border-radius:7px;padding:19px;font:10px/2 var(--mono);color:#b9c5b2;overflow-wrap:anywhere}.terminal .prompt{color:var(--accent)}.terminal a{color:#e4eddc;border-bottom:1px dotted #596850}.terminal a:hover{color:var(--accent)}
+.footer{display:flex;justify-content:space-between;gap:15px;padding:25px 0 35px;color:var(--soft);font:9px var(--mono);letter-spacing:.4px}.footer b{color:var(--accent);font-weight:400}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.show{opacity:1;transform:translateY(0)}
+@media(max-width:780px){.nav{height:68px}.nav-links{display:none;position:absolute;top:67px;right:0;left:0;background:#101410;border:1px solid var(--line);border-radius:7px;padding:17px;flex-direction:column;align-items:flex-start;gap:17px}.nav-links.open{display:flex}.menu-button{display:block}.hero{min-height:0;padding:75px 0}.about-grid,.open-source,.contact-box{grid-template-columns:1fr}.profile-grid{grid-template-columns:1fr 1fr}.section-head{align-items:flex-start;flex-direction:column}.section-description{max-width:580px}.focus-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.shell{width:calc(100% - 32px)}.hero{padding:65px 0}.hero-meta{gap:14px;margin-top:35px}.section{padding:62px 0}.focus-grid,.profile-grid{grid-template-columns:1fr}.work-card{grid-template-columns:28px 1fr;padding:18px}.fact{grid-template-columns:90px 1fr}.contact-box{padding:21px}.footer{flex-direction:column}.intro-mark{font-size:112px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="intro-screen" id="intro">
+  <div class="intro-inner">
+    <div class="intro-overline">A PERSONAL SPACE · ABHYUDAY VAISHNAV</div>
+    <div class="intro-mark">AV.</div>
+    <div class="intro-overline">COMPUTER SCIENCE · AI &amp; ML</div>
+    <button class="hold-button" id="holdButton"><span>CLICK &amp; HOLD TO ENTER</span></button>
+    <button class="skip-intro" id="skipIntro">SKIP INTRO ↗</button>
+  </div>
+</div>
+
+<header class="shell nav">
+  <a href="#home" class="brand">AV<span>.</span></a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#about">ABOUT</a><a href="#work">WORK</a><a href="#focus">FOCUS</a><a href="#profiles">PROFILES</a><a href="#opensource">OPEN SOURCE</a><a href="#contact">CONTACT</a>
+  </nav>
+  <div class="nav-right"><button class="menu-button" id="menuButton" aria-label="Toggle navigation">MENU</button></div>
+</header>
+
+<main>
+<section class="shell hero" id="home">
+  <div class="hero-main reveal">
+    <div class="eyebrow"><i class="pulse"></i> ASPIRING AI ENGINEER <span style="color:var(--soft)">/</span> BANGALORE, INDIA</div>
+    <h1>Abhyuday<br><span class="name-accent">Narayan</span><br>Vaishnav.</h1>
+    <p class="hero-subtitle">Curious mind. Building toward intelligent systems.</p>
+    <p class="hero-copy">I'm a first-year Computer Science student at Bosscoder School of Technology, exploring AI, machine learning, software development and robotics. I'm here to learn deeply, solve better problems, and turn ideas into things that work.</p>
+    <div class="hero-actions"><a class="button primary" href="#contact">GET IN TOUCH ↗</a><a class="button" href="#work">MY JOURNEY ↓</a></div>
+    <div class="hero-meta"><span><b>01</b> FIRST YEAR</span><span><b>02</b> COMPUTER SCIENCE · AI &amp; ML</span><span><b>03</b> LEARN / BUILD / REPEAT</span></div>
+  </div>
+</section>
+
+<section class="section" id="about"><div class="shell">
+  <div class="section-head reveal"><div><div class="section-number">01 / ABOUT</div><h2 class="section-title">A little about me.</h2></div><p class="section-description">At the beginning of the journey, with a big interest in how technology can solve real problems.</p></div>
+  <div class="about-grid reveal">
+    <p class="about-text">I'm a curious and ambitious learner interested in understanding how software and intelligent systems work. I enjoy exploring new concepts, practising problem-solving, and building a foundation that will support more complex ideas over time. My goal is to grow into an <strong>AI Engineer</strong> who can create useful, thoughtful technology. I believe in staying disciplined, asking better questions, and improving through consistent practice.</p>
+    <div class="facts">
+      <div class="fact"><div class="label">Studying</div><div class="value">Computer Science · AI &amp; ML, 1st year</div></div>
+      <div class="fact"><div class="label">Institution</div><div class="value">Bosscoder School of Technology</div></div>
+      <div class="fact"><div class="label">Location</div><div class="value">Bangalore, India</div></div>
+      <div class="fact"><div class="label">Mindset</div><div class="value">Curious, ambitious, disciplined, eager to learn</div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="section" id="work"><div class="shell">
+  <div class="section-head reveal"><div><div class="section-number">02 / WORK</div><h2 class="section-title">Building in progress.</h2></div><p class="section-description">A work log that will grow with every experiment, project and idea I bring to life.</p></div>
+  <p class="work-intro reveal">I'm still early in my development journey. I haven't shipped a major project yet, so this space is intentionally open — the next entries will be real work, not placeholders dressed up as achievements.</p>
+  <article class="work-card reveal"><div class="work-index">01</div><div><h3>First builds are taking shape.</h3><p>Currently strengthening my programming fundamentals in Java and Python while learning web technologies. My next step is to turn these skills into small, practical projects and document what I learn along the way.</p><div class="work-tags"><span class="tag">JAVA</span><span class="tag">PYTHON</span><span class="tag">HTML / CSS</span><span class="tag">JAVASCRIPT</span><span class="tag">COMING NEXT</span></div></div></article>
+</div></section>
+
+<section class="section" id="focus"><div class="shell">
+  <div class="section-head reveal"><div><div class="section-number">03 / FOCUS</div><h2 class="section-title">Currently learning.</h2></div><p class="section-description">The areas I'm spending time on and the foundations I'm working to strengthen.</p></div>
+  <div class="focus-grid reveal">
+    <article class="focus-card"><div class="focus-number">01 / PROGRAMMING</div><h3>Languages &amp; fundamentals</h3><p>Practising the basics, writing code, and understanding how to break a problem into clear steps.</p><div class="skill-row"><span class="skill-chip">Java</span><span class="skill-chip">Python</span></div></article>
+    <article class="focus-card"><div class="focus-number">02 / PROBLEM SOLVING</div><h3>Algorithms &amp; DSA</h3><p>Using coding platforms to practise logical thinking, learn patterns and become more consistent at solving problems.</p><div class="skill-row"><span class="skill-chip">LeetCode</span><span class="skill-chip">Codeforces</span></div></article>
+    <article class="focus-card"><div class="focus-number">03 / EXPLORATION</div><h3>AI, ML &amp; robotics</h3><p>Exploring the ideas behind intelligent systems and how software can connect with the physical world.</p><div class="skill-row"><span class="skill-chip">AI</span><span class="skill-chip">Machine Learning</span><span class="skill-chip">Robotics</span></div></article>
+  </div>
+  <div class="skill-row reveal" style="margin-top:18px"><span class="skill-chip">HTML</span><span class="skill-chip">CSS</span><span class="skill-chip">JavaScript</span></div>
+</div></section>
+
+<section class="section" id="profiles"><div class="shell">
+  <div class="section-head reveal"><div><div class="section-number">04 / PROFILES</div><h2 class="section-title">Follow my practice.</h2></div><p class="section-description">My public coding profiles. The statistics below are fetched from platform endpoints when available.</p></div>
+  <div class="profile-grid">
+    <a class="profile-card reveal" href="https://github.com/abhyudayvaishnav" target="_blank" rel="noreferrer"><div class="profile-top"><span class="profile-mark">GH</span><span class="profile-arrow">↗</span></div><h3>GitHub</h3><div class="profile-handle">@abhyudayvaishnav</div><div class="profile-stat"><strong id="gh-repos">—</strong><em>Public repositories</em></div><div class="live-label" id="gh-status">Loading profile data…</div></a>
+    <a class="profile-card reveal" href="https://codeforces.com/profile/AbhyudayNarayanVaishnav" target="_blank" rel="noreferrer"><div class="profile-top"><span class="profile-mark">CF</span><span class="profile-arrow">↗</span></div><h3>Codeforces</h3><div class="profile-handle">@AbhyudayNarayanVaishnav</div><div class="profile-stat"><strong id="cf-solved">—</strong><em>Problems solved</em></div><div class="live-label" id="cf-status">Loading profile data…</div></a>
+    <a class="profile-card reveal" href="https://leetcode.com/u/abhyudaynarayanvaishnav/" target="_blank" rel="noreferrer"><div class="profile-top"><span class="profile-mark">LC</span><span class="profile-arrow">↗</span></div><h3>LeetCode</h3><div class="profile-handle">@abhyudaynarayanvaishnav</div><div class="profile-stat"><strong id="lc-solved">—</strong><em>Problems solved</em></div><div class="live-label" id="lc-status">Loading profile data…</div></a>
+  </div>
+  <div class="repo-list" style="margin-top:22px"><div class="repo-item"><div><div class="repo-name">Coding progress, not just a score.</div><div class="repo-meta">Stats refresh on page load · use refresh to check again</div></div><button class="repo-link" id="refreshStats" style="background:none;border:0;cursor:pointer">↻ REFRESH</button></div></div>
+</div></section>
+
+<section class="section" id="opensource"><div class="shell">
+  <div class="section-head reveal"><div><div class="section-number">05 / OPEN SOURCE</div><h2 class="section-title">Learning in public.</h2></div><p class="section-description">A window into the code I'm sharing and the repositories I'll build over time.</p></div>
+  <div class="open-source reveal"><p class="open-source-copy">I'm at the start of my open-source journey. As I create repositories, practise collaboration and make contributions, this section can become a record of that progress. For now, you can explore my GitHub profile directly.</p><div class="repo-list" id="repoList"><div class="repo-status">Fetching public repositories…</div></div></div>
+</div></section>
+
+<section class="section" id="contact"><div class="shell">
+  <div class="section-head reveal"><div><div class="section-number">06 / CONTACT</div><h2 class="section-title">Let's connect.</h2></div><p class="section-description">Open to conversations, learning opportunities and connecting with people who enjoy building.</p></div>
+  <div class="contact-box reveal"><div><div class="section-number">A GOOD CONVERSATION CAN START ANYWHERE.</div><h2>Want to connect,<br>collaborate, or talk tech?</h2><p>I'm always glad to meet people who are curious about technology, problem-solving and the future of AI.</p></div><div class="terminal"><div><span class="prompt">abhyuday@portfolio</span>: ~/connect$ whoami</div><div>Abhyuday Narayan Vaishnav</div><div style="margin-top:8px"><span class="prompt">abhyuday@portfolio</span>: ~/connect$ open --social</div><div>↗ <a href="https://github.com/abhyudayvaishnav" target="_blank" rel="noreferrer">GitHub</a></div><div>↗ <a href="https://www.linkedin.com/in/abhyuday-narayan-vaishnav/" target="_blank" rel="noreferrer">LinkedIn</a></div><div>↗ <a href="https://leetcode.com/u/abhyudaynarayanvaishnav/" target="_blank" rel="noreferrer">LeetCode</a></div><div>↗ <a href="https://codeforces.com/profile/AbhyudayNarayanVaishnav" target="_blank" rel="noreferrer">Codeforces</a></div><div style="margin-top:8px;color:#798673">Email contact will be added soon.</div></div></div>
+</div></section>
+</main>
+<footer class="shell footer"><span>© <span id="year"></span> ABHYUDAY NARAYAN VAISHNAV</span><span>LEARN <b>/</b> BUILD <b>/</b> REPEAT</span></footer>
+
+<script>
+const intro=document.getElementById('intro'),hold=document.getElementById('holdButton'),skip=document.getElementById('skipIntro');
+let holdTimer=null;
+function enter(){clearTimeout(holdTimer);intro.classList.add('exit');sessionStorage.setItem('av-entered','yes')}
+function startHold(){hold.classList.add('is-holding');holdTimer=setTimeout(enter,900)}
+function stopHold(){clearTimeout(holdTimer);hold.classList.remove('is-holding')}
+if(sessionStorage.getItem('av-entered')==='yes')intro.classList.add('exit');
+hold.addEventListener('pointerdown',e=>{e.preventDefault();startHold()});['pointerup','pointerleave','pointercancel'].forEach(ev=>hold.addEventListener(ev,stopHold));
+hold.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();startHold()}});hold.addEventListener('keyup',stopHold);skip.addEventListener('click',enter);
+document.getElementById('year').textContent=new Date().getFullYear();
+const menu=document.getElementById('menuButton'),nav=document.getElementById('navLinks');menu.addEventListener('click',()=>nav.classList.toggle('open'));nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const number=n=>n==null?'—':Number(n).toLocaleString('en-US');
+async function loadProfiles(){
+ const set=(id,v)=>document.getElementById(id).textContent=v??'—';
+ const status=(id,v)=>document.getElementById(id).textContent=v;
+ try{const r=await fetch('/api/github');const d=await r.json();if(!r.ok||d.error)throw 0;set('gh-repos',number(d.publicRepos));status('gh-status',`${number(d.followers)} followers · profile loaded`);const list=document.getElementById('repoList');if(d.repos?.length){list.innerHTML=d.repos.map(x=>`<div class="repo-item"><div><div class="repo-name">${escapeHtml(x.name)}</div><div class="repo-meta">${escapeHtml(x.description||'Public repository')} · ${escapeHtml(x.language||'Code')}</div></div><a class="repo-link" href="${x.url}" target="_blank" rel="noreferrer">OPEN ↗</a></div>`).join('')}else{list.innerHTML='<div class="repo-status">No public repositories are listed yet. New public repositories will appear here automatically.</div>'}}
+ catch(e){status('gh-status','Profile data unavailable · open GitHub');document.getElementById('repoList').innerHTML='<div class="repo-status">Could not load repositories right now. <a style="color:var(--accent)" href="https://github.com/abhyudayvaishnav" target="_blank" rel="noreferrer">View GitHub ↗</a></div>'}
+ try{const r=await fetch('/api/codeforces');const d=await r.json();if(d.error)throw 0;set('cf-solved',number(d.solved));status('cf-status',`${d.rank||'Unrated'} · rating ${d.rating??'—'}`)}
+ catch(e){status('cf-status','Stats unavailable · open Codeforces')}
+ try{const r=await fetch('/api/leetcode');const d=await r.json();if(d.error)throw 0;set('lc-solved',number(d.totalSolved));status('lc-status',`${number(d.easySolved)} easy · ${number(d.mediumSolved)} medium · ${number(d.hardSolved)} hard`)}
+ catch(e){status('lc-status','Stats unavailable · open LeetCode')}
+}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('refreshStats').addEventListener('click',loadProfiles);loadProfiles();
+</script>
+</body></html>
