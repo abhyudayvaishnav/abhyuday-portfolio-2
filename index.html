@@ -107,6 +107,46 @@ body:before{background:linear-gradient(rgba(63,166,236,.04) 1px,transparent 1px)
 @media(max-width:500px){.hero{padding:65px 0}.neural-orb{width:185px;right:-95px;top:10%;opacity:.48}.hero h1{font-size:clamp(53px,15vw,78px)}}
 @media(prefers-reduced-motion:reduce){.hero:before,.hero:after,.neural-orb,.pulse,.focus-card,.profile-card{animation:none!important}.reveal{opacity:1;filter:none;transform:none}}
 
+
+/* Hero composition refined to match the supplied video reference. */
+.hero{min-height:calc(100svh - 76px);padding:56px 0 64px;align-items:center}
+.hero-main{width:100%;max-width:none;display:flex;flex-direction:column;align-items:stretch;text-align:center}
+.hero-main>.eyebrow{justify-content:center;margin-bottom:clamp(20px,4vh,42px);font-size:10px;letter-spacing:2px}
+.hero-main h1{width:100%;max-width:1200px;align-self:center;font-size:clamp(4.5rem,10.8vw,10rem);line-height:.83;letter-spacing:-.095em;text-align:center;margin:0 auto clamp(32px,7vh,76px);font-weight:800;color:#f5faff;text-wrap:balance}
+.hero-main h1 .name-accent{display:inline-block;color:#f0f8ff;background:linear-gradient(100deg,#f8fcff 4%,#b9eaff 48%,#f8fcff 90%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 0 28px rgba(57,186,255,.14))}
+.hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;text-align:left;width:100%;padding-top:12px}
+.hero-intro-copy{max-width:590px}
+.hero-intro-copy .hero-subtitle{font-size:clamp(15px,1.8vw,19px);margin:0 0 8px;color:#e7f5ff}
+.hero-intro-copy .hero-copy{font-size:12px;line-height:1.8;max-width:590px;color:#8fa9c0}
+.hero-actions{margin:0;justify-content:flex-end;flex-shrink:0}
+.hero-meta{justify-content:flex-start;margin-top:31px;gap:23px;padding-top:16px;border-top:1px solid rgba(128,193,235,.12);font-size:9px}
+.hero:before{left:50%;right:auto;top:47%;transform:translate(-50%,-50%);width:min(60vw,690px);height:min(60vw,690px);opacity:.48}
+.hero:after{left:50%;right:auto;top:47%;transform:translate(-50%,-50%);width:min(47vw,540px);height:min(47vw,540px);opacity:.36}
+.neural-orb{left:50%;right:auto;top:48%;width:min(34vw,380px);transform:translate(-50%,-50%);opacity:.22;z-index:1}
+.hero-particles{z-index:2;opacity:1}
+.hero-main{z-index:4}
+body{background:radial-gradient(560px circle at var(--pointer-x) var(--pointer-y),rgba(74,173,241,.18),transparent 72%),radial-gradient(ellipse at 50% 42%,rgba(16,76,127,.12),transparent 55%),#050914}
+@media(max-width:780px){
+ .hero{min-height:calc(100svh - 68px);padding:70px 0 48px}
+ .hero-main>.eyebrow{margin-bottom:30px;font-size:9px;letter-spacing:1.2px}
+ .hero-main h1{font-size:clamp(3.6rem,12.5vw,6.4rem);line-height:.9;letter-spacing:-.085em;margin-bottom:44px}
+ .hero-bottom{align-items:flex-start;flex-direction:column;gap:22px}
+ .hero-intro-copy{max-width:100%}.hero-intro-copy .hero-copy{max-width:520px}
+ .hero-actions{justify-content:flex-start}
+ .hero-meta{gap:12px 19px;margin-top:28px}
+ .hero:before{width:470px;height:470px}.hero:after{width:350px;height:350px}
+ .neural-orb{width:265px;opacity:.18}
+}
+@media(max-width:500px){
+ .hero{padding:56px 0 36px}
+ .hero-main h1{font-size:clamp(3.2rem,13vw,4.8rem);line-height:.91;margin-bottom:34px}
+ .hero-main>.eyebrow{font-size:8px;letter-spacing:1px}
+ .hero-meta{font-size:8px;gap:11px 14px}
+ .hero-intro-copy .hero-copy{font-size:11px}
+ .hero-actions .button{padding:11px 13px;font-size:9px}
+ .neural-orb{width:210px;opacity:.14}
+}
+
 </style>
 </head>
 <body>
@@ -134,10 +174,14 @@ body:before{background:linear-gradient(rgba(63,166,236,.04) 1px,transparent 1px)
   <div class="neural-orb" aria-hidden="true"><span class="orb-ring"></span><span class="orb-ring ring-two"></span><span class="orb-ring ring-three"></span><i class="orb-core"></i><i class="orb-node n1"></i><i class="orb-node n2"></i><i class="orb-node n3"></i><i class="orb-node n4"></i></div>
   <div class="hero-main reveal">
     <div class="eyebrow"><i class="pulse"></i> ASPIRING AI ENGINEER <span style="color:var(--soft)">/</span> BANGALORE, INDIA</div>
-    <h1>Abhyuday<br><span class="name-accent">Narayan</span><br>Vaishnav.</h1>
-    <p class="hero-subtitle">Curious mind. Building toward intelligent systems.</p>
-    <p class="hero-copy">I'm a first-year Computer Science student at Bosscoder School of Technology, exploring AI, machine learning, software development and robotics. I'm here to learn deeply, solve better problems, and turn ideas into things that work.</p>
-    <div class="hero-actions"><a class="button primary" href="#contact">GET IN TOUCH ↗</a><a class="button" href="#work">MY JOURNEY ↓</a></div>
+    <h1>Abhyuday<br><span class="name-accent">Narayan Vaishnav.</span></h1>
+    <div class="hero-bottom">
+      <div class="hero-intro-copy">
+        <p class="hero-subtitle">Curious mind. Building toward intelligent systems.</p>
+        <p class="hero-copy">I'm a first-year Computer Science student at Bosscoder School of Technology, exploring AI, machine learning, software development and robotics. I'm here to learn deeply, solve better problems, and turn ideas into things that work.</p>
+      </div>
+      <div class="hero-actions"><a class="button primary" href="#contact">GET IN TOUCH ↗</a><a class="button" href="#work">MY JOURNEY ↓</a></div>
+    </div>
     <div class="hero-meta"><span><b>01</b> FIRST YEAR</span><span><b>02</b> COMPUTER SCIENCE · AI &amp; ML</span><span><b>03</b> LEARN / BUILD / REPEAT</span></div>
   </div>
 </section>
@@ -221,149 +265,67 @@ document.getElementById('refreshStats').addEventListener('click',loadProfiles);l
 </script>
 
 <script>
-/* Subtle cursor-reactive particles for the opening hero section. */
+/* Neural starfield with a smooth electric-blue cursor glow and soft trailing wake. */
 (() => {
-  const canvas = document.getElementById("heroParticles");
-  const hero = document.getElementById("home");
-  if (!canvas || !hero) return;
-
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = window.matchMedia("(pointer: fine)").matches;
-  if (reducedMotion || !finePointer) {
-    canvas.hidden = true;
-    return;
+  const canvas=document.getElementById("heroParticles"),hero=document.getElementById("home");
+  if(!canvas||!hero)return;
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine=window.matchMedia("(pointer: fine)").matches;
+  if(reduced||!fine){canvas.hidden=true;return;}
+  const ctx=canvas.getContext("2d",{alpha:true});if(!ctx)return;
+  let width=1,height=1,dpr=1,particles=[],frame=0,lastTime=0;
+  const pointer={x:-1000,y:-1000,tx:-1000,ty:-1000,active:false};
+  const trail=[];
+  const rand=(min,max)=>min+Math.random()*(max-min);
+  const makeParticle=()=>({x:rand(0,width),y:rand(0,height),vx:rand(-.2,.2),vy:rand(-.2,.2),r:rand(.65,1.8),a:rand(.22,.8),phase:rand(0,Math.PI*2)});
+  function resize(){
+    const r=hero.getBoundingClientRect();width=Math.max(1,r.width);height=Math.max(1,r.height);dpr=Math.min(devicePixelRatio||1,1.6);
+    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+    const count=Math.min(105,Math.max(48,Math.round(width/12)));
+    while(particles.length<count)particles.push(makeParticle());if(particles.length>count)particles.length=count;
   }
-
-  const ctx = canvas.getContext("2d", { alpha: true });
-  if (!ctx) return;
-
-  let width = 0;
-  let height = 0;
-  let dpr = 1;
-  let particles = [];
-  let frame = 0;
-  let pointer = { x: -1000, y: -1000, active: false };
-  let lastTime = 0;
-
-  const makeParticle = () => ({
-    x: Math.random() * width,
-    y: Math.random() * height,
-    vx: (Math.random() - 0.5) * 0.24,
-    vy: (Math.random() - 0.5) * 0.24,
-    radius: 0.8 + Math.random() * 1.7,
-    alpha: 0.25 + Math.random() * 0.5
-  });
-
-  function resize() {
-    const rect = hero.getBoundingClientRect();
-    width = Math.max(1, rect.width);
-    height = Math.max(1, rect.height);
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const target = Math.min(72, Math.max(34, Math.round(width / 15)));
-    while (particles.length < target) particles.push(makeParticle());
-    if (particles.length > target) particles.length = target;
+  function onMove(e){const r=canvas.getBoundingClientRect();pointer.tx=e.clientX-r.left;pointer.ty=e.clientY-r.top;pointer.active=true;}
+  function onLeave(){pointer.active=false;}
+  function drawGlow(x,y,radius,alpha){
+    const g=ctx.createRadialGradient(x,y,0,x,y,radius);
+    g.addColorStop(0,"rgba(220,244,255,"+(alpha*.65)+")");
+    g.addColorStop(.12,"rgba(104,202,255,"+(alpha*.45)+")");
+    g.addColorStop(.38,"rgba(57,186,255,"+(alpha*.18)+")");
+    g.addColorStop(1,"rgba(57,186,255,0)");
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fill();
   }
-
-  function movePointer(event) {
-    const rect = canvas.getBoundingClientRect();
-    pointer.x = event.clientX - rect.left;
-    pointer.y = event.clientY - rect.top;
-    pointer.active = true;
-  }
-
-  function clearPointer() {
-    pointer.active = false;
-  }
-
-  function animate(time) {
-    const delta = Math.min(2, (time - (lastTime || time)) / 16.67 || 1);
-    lastTime = time;
-    ctx.clearRect(0, 0, width, height);
-
-    for (const p of particles) {
-      p.x += p.vx * delta;
-      p.y += p.vy * delta;
-
-      if (p.x < -8) p.x = width + 8;
-      if (p.x > width + 8) p.x = -8;
-      if (p.y < -8) p.y = height + 8;
-      if (p.y > height + 8) p.y = -8;
-
-      if (pointer.active) {
-        const dx = p.x - pointer.x;
-        const dy = p.y - pointer.y;
-        const distance = Math.hypot(dx, dy);
-        const influence = 145;
-        if (distance < influence && distance > 0.01) {
-          const force = (1 - distance / influence) * 0.075 * delta;
-          p.x += (dx / distance) * force * 18;
-          p.y += (dy / distance) * force * 18;
-        }
+  function animate(now){
+    const dt=Math.min(2,(now-(lastTime||now))/16.67||1);lastTime=now;ctx.clearRect(0,0,width,height);
+    if(pointer.active){pointer.x+=(pointer.tx-pointer.x)*.19;pointer.y+=(pointer.ty-pointer.y)*.19;trail.unshift({x:pointer.x,y:pointer.y});if(trail.length>16)trail.length=16;}
+    else{trail.length=Math.max(0,trail.length-1);}
+    for(const p of particles){
+      p.x+=p.vx*dt;p.y+=p.vy*dt;p.phase+=.018*dt;
+      if(p.x<-5)p.x=width+5;if(p.x>width+5)p.x=-5;if(p.y<-5)p.y=height+5;if(p.y>height+5)p.y=-5;
+      if(pointer.active){const dx=p.x-pointer.x,dy=p.y-pointer.y,d=Math.hypot(dx,dy);if(d<175&&d>.01){const force=(1-d/175)*.07*dt;p.x+=dx/d*force*18;p.y+=dy/d*force*18;}}
+    }
+    for(let i=0;i<particles.length;i++){
+      const a=particles[i];
+      for(let j=i+1;j<particles.length;j++){
+        const b=particles[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+        if(d<125){ctx.strokeStyle="rgba(85,190,255,"+((1-d/125)*.16)+")";ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
       }
     }
-
-    for (let i = 0; i < particles.length; i++) {
-      const a = particles[i];
-      for (let j = i + 1; j < particles.length; j++) {
-        const b = particles[j];
-        const distance = Math.hypot(a.x - b.x, a.y - b.y);
-        if (distance < 112) {
-          const opacity = (1 - distance / 112) * 0.16;
-          ctx.strokeStyle = "rgba(57,186,255," + opacity + ")";
-          ctx.lineWidth = 0.7;
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.stroke();
-        }
-      }
+    for(const p of particles){
+      const twinkle=.65+.35*Math.sin(p.phase);
+      ctx.beginPath();ctx.fillStyle="rgba(211,239,255,"+(p.a*twinkle)+")";ctx.shadowColor="rgba(88,190,255,.75)";ctx.shadowBlur=7;ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
     }
-
-    for (const p of particles) {
-      ctx.beginPath();
-      ctx.fillStyle = "rgba(174,229,255," + p.alpha + ")";
-      ctx.shadowColor = "rgba(57,186,255,.55)";
-      ctx.shadowBlur = 9;
-      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-      ctx.fill();
+    ctx.shadowBlur=0;
+    if(trail.length){
+      for(let i=trail.length-1;i>=0;i--){const t=trail[i],fade=1-i/trail.length;drawGlow(t.x,t.y,92+fade*78,fade*.22);}
+      drawGlow(pointer.x,pointer.y,245,.92);
+      drawGlow(pointer.x,pointer.y,105,.68);
+      ctx.beginPath();ctx.arc(pointer.x,pointer.y,2.6,0,Math.PI*2);ctx.fillStyle="rgba(238,250,255,.95)";ctx.shadowColor="#65caff";ctx.shadowBlur=18;ctx.fill();ctx.shadowBlur=0;
     }
-    ctx.shadowBlur = 0;
-
-    if (pointer.active) {
-      const glow = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 155);
-      glow.addColorStop(0, "rgba(57,186,255,.13)");
-      glow.addColorStop(0.45, "rgba(57,186,255,.045)");
-      glow.addColorStop(1, "rgba(57,186,255,0)");
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(pointer.x, pointer.y, 155, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.arc(pointer.x, pointer.y, 13, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(57,186,255,.5)";
-      ctx.lineWidth = 0.8;
-      ctx.stroke();
-    }
-
-    frame = requestAnimationFrame(animate);
+    frame=requestAnimationFrame(animate);
   }
-
-  const resizeObserver = new ResizeObserver(resize);
-  resizeObserver.observe(hero);
-  hero.addEventListener("pointermove", movePointer, { passive: true });
-  hero.addEventListener("pointerleave", clearPointer, { passive: true });
-  window.addEventListener("resize", resize, { passive: true });
-  resize();
-  frame = requestAnimationFrame(animate);
-
-  window.addEventListener("pagehide", () => {
-    cancelAnimationFrame(frame);
-    resizeObserver.disconnect();
-  }, { once: true });
+  const ro=new ResizeObserver(resize);ro.observe(hero);hero.addEventListener("pointermove",onMove,{passive:true});hero.addEventListener("pointerleave",onLeave,{passive:true});window.addEventListener("resize",resize,{passive:true});
+  resize();frame=requestAnimationFrame(animate);
+  window.addEventListener("pagehide",()=>{cancelAnimationFrame(frame);ro.disconnect();},{once:true});
 })();
 </script>
 
