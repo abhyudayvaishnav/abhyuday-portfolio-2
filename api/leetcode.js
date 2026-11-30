@@ -22,7 +22,7 @@ export default async function handler(req, res) {
     if (!user) throw new Error("LeetCode profile data unavailable");
     const counts = user.submitStats.acSubmissionNum || [];
     const count = difficulty => counts.find(row => row.difficulty === difficulty)?.count ?? 0;
-    res.setHeader("Cache-Control", "s-maxage=900, stale-while-revalidate=3600");
+    res.setHeader("Cache-Control", "public, max-age=0, s-maxage=60, must-revalidate");
     return res.status(200).json({
       totalSolved: count("All"),
       easySolved: count("Easy"),
