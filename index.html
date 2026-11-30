@@ -388,10 +388,18 @@ body:before{background:linear-gradient(rgba(200,16,46,.055) 1px,transparent 1px)
 @media(pointer:coarse),(prefers-reduced-motion:reduce){#rb-crosshair{display:none!important}}
 @media(hover:hover) and (pointer:fine){body{cursor:none}a,button{cursor:none}}
 
+
+/* React Bits-inspired crimson particle swarm */
+#rb-swarm-canvas{
+ position:fixed;inset:0;width:100vw;height:100vh;z-index:125;
+ pointer-events:none;display:block;opacity:.88
+}
+@media(pointer:coarse),(prefers-reduced-motion:reduce){#rb-swarm-canvas{display:none!important}}
+
 </style>
 </head>
 <body>
-<canvas id="splashCursorCanvas" aria-hidden="true"></canvas><div id="rb-crosshair" aria-hidden="true"><span class="rb-crosshair-lines"></span><span class="rb-crosshair-ring"></span><span class="rb-crosshair-center"></span><span class="rb-crosshair-readout">X 0000 · Y 0000</span></div><div class="intro-screen" id="intro">
+<canvas id="splashCursorCanvas" aria-hidden="true"></canvas><canvas id="rb-swarm-canvas" aria-hidden="true"></canvas><div id="rb-crosshair" aria-hidden="true"><span class="rb-crosshair-lines"></span><span class="rb-crosshair-ring"></span><span class="rb-crosshair-center"></span><span class="rb-crosshair-readout">X 0000 · Y 0000</span></div><div class="intro-screen" id="intro">
   <div class="intro-inner">
     <div class="intro-overline">A PERSONAL SPACE · ABHYUDAY VAISHNAV</div>
     <div class="intro-reactor" aria-hidden="true">
@@ -1567,6 +1575,105 @@ function mountSplashCursor(canvas, options = {}) {
  window.addEventListener('pointermove',move,{passive:true});
  document.documentElement.addEventListener('pointerleave',leave);
  window.addEventListener('blur',leave);
+})();
+</script>
+
+
+<script>
+/* Lightweight Swarm Cursor: crimson flocking particles, hover eddies and click bursts. */
+(() => {
+ const canvas=document.getElementById('rb-swarm-canvas');
+ if(!canvas || !window.matchMedia('(pointer:fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ const ctx=canvas.getContext('2d',{alpha:true});
+ if(!ctx) return;
+ const DPR=Math.min(window.devicePixelRatio||1,1.15);
+ const COUNT=132, particles=[];
+ let w=0,h=0,px=-1000,py=-1000,vx=0,vy=0,lastMove=0,lastFrame=0,raf=0,hover=null,clicks=[];
+ let active=false;
+ const rand=(a,b)=>a+Math.random()*(b-a);
+ const resize=()=>{
+  w=window.innerWidth;h=window.innerHeight;
+  canvas.width=Math.round(w*DPR);canvas.height=Math.round(h*DPR);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+ };
+ const seed=()=>{
+  particles.length=0;
+  for(let i=0;i<COUNT;i++){
+   const a=rand(0,Math.PI*2),r=rand(18,145);
+   particles.push({x:rand(0,w),y:rand(0,h),vx:0,vy:0,
+    ox:Math.cos(a)*r,oy:Math.sin(a)*r,phase:rand(0,Math.PI*2),
+    size:rand(.65,1.8),hue:rand(345,358),tail:rand(.7,1.5)});
+  }
+ };
+ const wake=()=>{active=true;lastMove=performance.now();if(!raf){lastFrame=0;raf=requestAnimationFrame(frame)}};
+ const pointer=e=>{
+  const dx=e.clientX-px,dy=e.clientY-py;
+  if(px>-500){vx=dx;vy=dy}
+  px=e.clientX;py=e.clientY;
+  const el=e.target.closest?.('a,button,[role="button"],[data-swarm-target]');
+  if(el){const r=el.getBoundingClientRect();hover={x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,h:r.height};}
+  else hover=null;
+  wake();
+ };
+ const click=e=>{
+  clicks.push({x:e.clientX,y:e.clientY,t:performance.now()});
+  if(clicks.length>4)clicks.shift();
+  wake();
+ };
+ const frame=now=>{
+  raf=0;
+  if(!active)return;
+  if(lastFrame && now-lastFrame<18){raf=requestAnimationFrame(frame);return;}
+  const dt=Math.min((now-(lastFrame||now-16))/16.67,1.8);lastFrame=now;
+  ctx.clearRect(0,0,w,h);
+  const idle=now-lastMove;
+  const fade=idle>1300?Math.max(0,1-(idle-1300)/850):1;
+  const speed=Math.min(1,Math.hypot(vx,vy)/24);
+  const t=now*.001;
+  const targetX=px,targetY=py;
+  for(let i=0;i<particles.length;i++){
+   const p=particles[i];
+   const a=p.phase+t*(.38+speed*.45);
+   let tx=targetX+p.ox+Math.cos(a)*10;
+   let ty=targetY+p.oy+Math.sin(a*1.17)*10;
+   if(hover && i%3!==0){
+    const perimeter=(hover.w+hover.h)*2+36;
+    const q=(i/COUNT)*perimeter;
+    const left=hover.x-hover.w/2-16,top=hover.y-hover.h/2-16;
+    const ww=hover.w+32,hh=hover.h+32;
+    if(q<ww){tx=left+q;ty=top-7;}
+    else if(q<ww+hh){tx=left+ww+7;ty=top+(q-ww);}
+    else if(q<2*ww+hh){tx=left+ww-(q-ww-hh);ty=top+hh+7;}
+    else{tx=left-7;ty=top+hh-(q-2*ww-hh);}
+   }
+   const spring=hover?.13:.105;
+   const dx=tx-p.x,dy=ty-p.y;
+   p.vx=(p.vx+dx*spring*dt)*Math.pow(.84,dt);
+   p.vy=(p.vy+dy*spring*dt)*Math.pow(.84,dt);
+   p.x+=p.vx*dt;p.y+=p.vy*dt;
+   const trailX=p.x-p.vx*p.tail*1.65,trailY=p.y-p.vy*p.tail*1.65;
+   const alpha=Math.min(.72,(.22+speed*.34+Math.min(1,Math.hypot(p.vx,p.vy)/9)*.25))*fade;
+   if(alpha<=.005)continue;
+   ctx.beginPath();ctx.moveTo(trailX,trailY);ctx.lineTo(p.x,p.y);
+   ctx.strokeStyle='hsla('+p.hue+',100%, '+(60+speed*16)+'%,'+alpha+')';
+   ctx.lineWidth=p.size*(.7+speed*.7);ctx.lineCap='round';ctx.stroke();
+   if(i%4===0){ctx.beginPath();ctx.arc(p.x,p.y,p.size*.75,0,Math.PI*2);ctx.fillStyle='rgba(255,105,128,'+(alpha*.7)+')';ctx.fill();}
+  }
+  clicks=clicks.filter(c=>now-c.t<520);
+  clicks.forEach(c=>{
+   const p=(now-c.t)/520,rad=14+p*95;
+   ctx.beginPath();ctx.arc(c.x,c.y,rad,0,Math.PI*2);
+   ctx.strokeStyle='rgba(227,24,55,'+((1-p)*.5)+')';ctx.lineWidth=1.4*(1-p);ctx.stroke();
+  });
+  if(idle<2150 || clicks.length){raf=requestAnimationFrame(frame);}
+  else{active=false;ctx.clearRect(0,0,w,h);lastFrame=0;}
+ };
+ window.addEventListener('pointermove',pointer,{passive:true});
+ window.addEventListener('pointerdown',click,{passive:true});
+ window.addEventListener('resize',()=>{resize();seed();},{passive:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;active=false;}});
+ resize();seed();
+ window.addEventListener('pagehide',()=>{if(raf)cancelAnimationFrame(raf);},{once:true});
 })();
 </script>
 
