@@ -403,6 +403,54 @@ body:before{background:linear-gradient(rgba(200,16,46,.055) 1px,transparent 1px)
 #swarmCursorMount .swarm-cursor-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 @media(pointer:coarse),(prefers-reduced-motion:reduce){#swarmCursorMount{display:none!important}}
 
+
+/* ===== SITE-WIDE FLOATING MOTION SYSTEM ===== */
+:root{--float-ease:cubic-bezier(.22,.68,0,1.02)}
+@keyframes siteFloatA{0%,100%{transform:translate3d(0,0,0) rotate(-.25deg)}50%{transform:translate3d(0,-10px,0) rotate(.35deg)}}
+@keyframes siteFloatB{0%,100%{transform:translate3d(0,0,0) rotate(.25deg)}50%{transform:translate3d(0,9px,0) rotate(-.35deg)}}
+@keyframes siteFloatC{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-6px,0)}}
+@keyframes siteGlowDrift{0%,100%{filter:drop-shadow(0 0 0 rgba(227,24,55,0))}50%{filter:drop-shadow(0 0 12px rgba(227,24,55,.16))}}
+@keyframes siteRevealUp{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+/* Distinct timings prevent the whole interface moving as one block. */
+.hero-main{animation:siteFloatA 7.8s ease-in-out infinite}
+.hero-visual,.neural-orb{animation:siteFloatB 8.8s ease-in-out infinite}
+.orb-ring.ring-one{animation:ringSpin 13s linear infinite,siteGlowDrift 5.5s ease-in-out infinite}
+.orb-ring.ring-two{animation:ringSpinReverse 17s linear infinite,siteFloatC 6.5s ease-in-out infinite}
+.orb-ring.ring-three{animation:ringSpin 23s linear infinite,siteGlowDrift 7s ease-in-out infinite}
+.nav{animation:siteFloatC 9s ease-in-out infinite}
+.brand{display:inline-block;animation:siteFloatC 6.8s ease-in-out infinite}
+.section-head{animation:siteFloatC 8s ease-in-out infinite}
+.profile-card,.focus-card,.work-card,.contact-box{
+ transform-style:preserve-3d;will-change:transform;
+ animation:siteFloatA 7.5s ease-in-out infinite;
+ transition:transform .35s var(--float-ease),box-shadow .35s,border-color .35s
+}
+.profile-card:nth-child(3n+2),.focus-card:nth-child(3n+2),.work-card:nth-child(3n+2){animation-name:siteFloatB;animation-duration:8.3s;animation-delay:-2.4s}
+.profile-card:nth-child(3n),.focus-card:nth-child(3n),.work-card:nth-child(3n){animation-name:siteFloatC;animation-duration:6.9s;animation-delay:-4.1s}
+.profile-card:hover,.focus-card:hover,.work-card:hover,.contact-box:hover{
+ animation-play-state:paused;transform:translate3d(0,-9px,0) scale(1.012);
+ box-shadow:0 20px 55px rgba(227,24,55,.12),0 0 0 1px rgba(227,24,55,.13)
+}
+.skill-chip,.tag{display:inline-flex;transition:transform .3s var(--float-ease),border-color .3s,box-shadow .3s}
+.skill-chip:hover,.tag:hover{transform:translate3d(0,-5px,0) rotate(-1deg);border-color:#e31837;box-shadow:0 8px 20px rgba(227,24,55,.12)}
+.button,.repo-item,.terminal a{transition:transform .28s var(--float-ease),box-shadow .28s,border-color .28s}
+.button:hover,.repo-item:hover,.terminal a:hover{transform:translate3d(0,-4px,0)}
+.footer{animation:siteFloatC 10s ease-in-out infinite}
+.reveal{will-change:transform,opacity}
+.reveal.is-visible{animation:siteRevealUp .72s var(--float-ease) both}
+@media(hover:hover) and (pointer:fine){
+ .profile-card,.focus-card,.work-card{transform-style:preserve-3d}
+}
+@media(max-width:780px){
+ .hero-main,.hero-visual,.neural-orb,.nav,.brand,.section-head,.footer{animation-duration:11s}
+ .profile-card,.focus-card,.work-card,.contact-box{animation-duration:10s}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-main,.hero-visual,.neural-orb,.orb-ring,.nav,.brand,.section-head,.profile-card,.focus-card,.work-card,.contact-box,.footer{animation:none!important}
+ .reveal.is-visible{animation:none!important}
+ .skill-chip,.tag,.button,.repo-item,.terminal a{transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1589,4 +1637,44 @@ function mountSplashCursor(canvas, options = {}) {
 
 
 <script type="module" src="/swarm-cursor.js"></script>
+
+<script>
+/* Scroll-aware floating depth and pointer tilt for content cards. */
+(() => {
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce)return;
+ const cards=[...document.querySelectorAll('.profile-card,.focus-card,.work-card,.contact-box')];
+ const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+ if(fine){
+  cards.forEach(card=>{
+   let frame=0,rx=0,ry=0;
+   card.addEventListener('pointermove',e=>{
+    const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    rx=-y*4;ry=x*5;
+    if(!frame)frame=requestAnimationFrame(()=>{
+     card.style.transform='perspective(900px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-7px)';
+     frame=0;
+    });
+   },{passive:true});
+   card.addEventListener('pointerleave',()=>{
+    if(frame)cancelAnimationFrame(frame);frame=0;
+    card.style.transform='';
+   },{passive:true});
+  });
+ }
+ const floaters=[...document.querySelectorAll('.hero-main,.hero-visual,.section-head')];
+ let scheduled=false;
+ const parallax=()=>{
+  const y=window.scrollY;
+  floaters.forEach((el,i)=>{
+   const r=el.getBoundingClientRect(),center=r.top+r.height/2-window.innerHeight/2;
+   const shift=Math.max(-8,Math.min(8,-center*.012));
+   el.style.setProperty('--scroll-float',shift.toFixed(2)+'px');
+  });
+  scheduled=false;
+ };
+ window.addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(parallax)}},{passive:true});
+})();
+</script>
+
 </body></html>
