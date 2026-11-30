@@ -303,10 +303,95 @@ body{background:radial-gradient(ellipse at 50% -15%,rgba(151,12,42,.2),transpare
 @keyframes introNebula{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#splashCursorCanvas{display:none!important}.intro-screen:after,.intro-reactor:before,.intro-reactor:after{animation:none!important}}
 
+
+/* ===== WHITE / CRIMSON RED THEME ===== */
+:root{
+ --bg:#fff;--surface:#fff;--surface2:#fff3f5;--line:#eadde0;
+ --ink:#171114;--muted:#62565a;--soft:#89777c;
+ --accent:#c8102e;--accent2:#f15b72;--red-hot:#e31837;--red-deep:#850d25
+}
+body{background:radial-gradient(ellipse at 50% -12%,rgba(200,16,46,.09),transparent 46%),#fff!important;color:#171114}
+body:before{background:linear-gradient(rgba(200,16,46,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(200,16,46,.035) 1px,transparent 1px);background-size:66px 66px}
+.intro-screen{background:radial-gradient(ellipse at 50% 48%,#fff0f2 0%,#fff 52%,#fff 100%)}
+.intro-screen:before{opacity:.45;background:linear-gradient(rgba(200,16,46,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(200,16,46,.07) 1px,transparent 1px);background-size:52px 52px}
+.intro-screen:after{opacity:.18}
+.intro-overline{color:#6f555c}
+.intro-mark{-webkit-text-stroke:1px var(--accent);text-shadow:0 0 24px rgba(200,16,46,.12)}
+.intro-readout{color:#8a6870}
+.intro-readout span:last-child{color:var(--accent)}
+.hold-button{background:linear-gradient(110deg,#fff,#fff0f2);color:#241319;border-color:rgba(200,16,46,.65);box-shadow:0 0 24px rgba(200,16,46,.09)}
+.hold-button:before{background:linear-gradient(90deg,#b30d2a,#e31837,#f15b72)}
+.hold-button.is-holding span{color:#fff}
+.skip-intro{color:#806b71}
+.nav{border-bottom-color:#eadde0}
+.nav-links{color:#54464b}
+.brand{color:#171114}
+.hero-subtitle{color:#34282c}
+.hero-copy,.section-description,.about-text,.work-card p,.focus-card p,.open-source-copy,.contact-box p{color:#62565a}
+.hero h1{color:#171114}
+.hero h1 .name-accent{background:linear-gradient(100deg,#a80d2d 5%,#e31837 48%,#9e0c2a 90%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 18px rgba(200,16,46,.08))}
+.hero:before,.hero:after{border-color:rgba(200,16,46,.18);box-shadow:inset 0 0 60px rgba(200,16,46,.04),0 0 55px rgba(200,16,46,.05)}
+.neural-orb:before,.neural-orb:after{background:radial-gradient(circle at 34% 30%,rgba(255,190,199,.52),rgba(200,16,46,.12) 24%,rgba(255,245,247,.22) 55%,transparent 70%);border-color:rgba(200,16,46,.24);box-shadow:inset -18px -18px 45px rgba(60,0,12,.08),inset 0 0 35px rgba(200,16,46,.08),0 0 55px rgba(200,16,46,.08)}
+.neural-orb:after{background:radial-gradient(circle,rgba(200,16,46,.09),transparent 68%);border-color:rgba(200,16,46,.28)}
+.orb-ring{border-color:rgba(200,16,46,.3);box-shadow:0 0 18px rgba(200,16,46,.08)}
+.orb-core{background:#fff;box-shadow:0 0 14px 5px #e31837,0 0 45px 15px rgba(200,16,46,.2)}
+.orb-node{background:#c8102e;box-shadow:0 0 15px 4px rgba(200,16,46,.35)}
+.button{border-color:#e4cbd1;color:#291b20;background:#fff}
+.button.primary{background:linear-gradient(110deg,#b90e2c,#e31837);border-color:#c8102e;color:#fff;box-shadow:0 8px 28px rgba(200,16,46,.14)}
+.button:hover{border-color:#c8102e;box-shadow:0 10px 30px rgba(200,16,46,.1)}
+.section{border-top-color:#eadde0}
+.fact .value,.repo-name{color:#2b2024}
+.facts,.repo-list,.repo-item{border-color:#eadde0}
+.work-card,.contact-box{border-color:#e9c8cf;background:linear-gradient(130deg,#fff7f8,#fff);box-shadow:0 15px 50px rgba(83,12,28,.045)}
+.tag,.skill-chip{border-color:#ead3d8;background:#fff7f8;color:#4e3038}
+.focus-card,.profile-card{background:linear-gradient(145deg,#fff,#fff8f9);border-color:#eadde0;box-shadow:0 12px 38px rgba(83,12,28,.045)}
+.focus-card:hover,.profile-card:hover{border-color:#c8102e;box-shadow:0 18px 45px rgba(180,15,48,.09)}
+.profile-mark{border-color:#e3bdc6}
+.profile-stat strong{color:#171114}
+.terminal{background:#fff7f8;border-color:#ead3d8;color:#514047}
+.terminal a{color:#241319;border-color:#c8102e}
+.repo-meta,.live-label{color:#806b71}
+.footer{color:#806b71}
+.menu-button{color:#241319;border-color:#ead3d8}
+@media(max-width:780px){.nav-links{background:#fff;border-color:#eadde0;box-shadow:0 14px 30px rgba(50,0,10,.07)}}
+::selection{background:#c8102e;color:#fff}
+
+/* React Bits-inspired Crosshair: responsive target lock + live measurements */
+#rb-crosshair{
+ position:fixed;left:0;top:0;width:0;height:0;z-index:150;pointer-events:none;
+ color:#c8102e;opacity:0;transform:translate3d(-100px,-100px,0);
+ transition:opacity .16s ease
+}
+#rb-crosshair.is-visible{opacity:1}
+#rb-crosshair .rb-crosshair-lines:before,#rb-crosshair .rb-crosshair-lines:after{
+ content:"";position:absolute;background:currentColor;box-shadow:0 0 8px rgba(200,16,46,.2)
+}
+#rb-crosshair .rb-crosshair-lines:before{width:1px;height:34px;left:0;top:-17px}
+#rb-crosshair .rb-crosshair-lines:after{height:1px;width:34px;left:-17px;top:0}
+#rb-crosshair .rb-crosshair-ring{
+ position:absolute;width:24px;height:24px;left:-12px;top:-12px;border:1px solid currentColor;border-radius:50%;
+ transition:width .18s ease,height .18s ease,left .18s ease,top .18s ease,border-radius .18s ease,background .18s ease
+}
+#rb-crosshair .rb-crosshair-center{position:absolute;width:3px;height:3px;border-radius:50%;background:currentColor;left:-1.5px;top:-1.5px}
+#rb-crosshair .rb-crosshair-readout{
+ position:absolute;left:22px;top:18px;white-space:nowrap;padding:4px 6px;
+ background:#fff;color:#9d1029;border:1px solid #efcbd2;
+ font:9px/1.35 "DM Mono",monospace;letter-spacing:.2px;box-shadow:0 3px 12px rgba(60,0,12,.06)
+}
+#rb-crosshair.is-locked .rb-crosshair-ring{
+ width:var(--target-w,24px);height:var(--target-h,24px);
+ left:calc(var(--target-w,24px) / -2);top:calc(var(--target-h,24px) / -2);
+ border-radius:5px;background:rgba(200,16,46,.035)
+}
+#rb-crosshair.is-locked .rb-crosshair-lines:before{height:calc(var(--target-h,24px) + 28px);top:calc((var(--target-h,24px) + 28px) / -2)}
+#rb-crosshair.is-locked .rb-crosshair-lines:after{width:calc(var(--target-w,24px) + 28px);left:calc((var(--target-w,24px) + 28px) / -2)}
+@media(pointer:coarse),(prefers-reduced-motion:reduce){#rb-crosshair{display:none!important}}
+@media(hover:hover) and (pointer:fine){body{cursor:none}a,button{cursor:none}}
+
 </style>
 </head>
 <body>
-<canvas id="splashCursorCanvas" aria-hidden="true"></canvas><div class="intro-screen" id="intro">
+<canvas id="splashCursorCanvas" aria-hidden="true"></canvas><div id="rb-crosshair" aria-hidden="true"><span class="rb-crosshair-lines"></span><span class="rb-crosshair-ring"></span><span class="rb-crosshair-center"></span><span class="rb-crosshair-readout">X 0000 · Y 0000</span></div><div class="intro-screen" id="intro">
   <div class="intro-inner">
     <div class="intro-overline">A PERSONAL SPACE · ABHYUDAY VAISHNAV</div>
     <div class="intro-reactor" aria-hidden="true">
@@ -441,7 +526,7 @@ document.getElementById('refreshStats').addEventListener('click',loadProfiles);l
 /* React Bits SplashCursor adapted for this static portfolio.
    GPU fluid simulation, lazy animation loop, site-wide pointer input. */
 const QUALITY = {
-  low: { sim: 64, dye: 512, iterations: 10 },
+  low: { sim: 48, dye: 320, iterations: 6 },
   medium: { sim: 96, dye: 1024, iterations: 16 },
   high: { sim: 128, dye: 1440, iterations: 20 }
 };
@@ -1433,7 +1518,7 @@ function mountSplashCursor(canvas, options = {}) {
     trail: 0.78,
     momentum: 0.9,
     shading: 0.58,
-    glow: 0.10,
+    glow: 0,
     quality: 'low',
     clickSplash: true,
     intro: false,
@@ -1443,4 +1528,46 @@ function mountSplashCursor(canvas, options = {}) {
   window.addEventListener('pagehide', () => dispose?.(), { once: true });
 })();
 </script>
+
+<script>
+/* Crosshair interaction: tracks coordinates and frames interactive targets. */
+(() => {
+ const root=document.getElementById('rb-crosshair');
+ if(!root || !window.matchMedia('(pointer:fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ const readout=root.querySelector('.rb-crosshair-readout');
+ let x=0,y=0,tx=0,ty=0,raf=0,target=null,lastTarget=null;
+ const interactive='a,button,[role="button"],input,textarea,select,[tabindex]:not([tabindex="-1"])';
+ const render=()=>{
+   raf=0;
+   x+=(tx-x)*.78;y+=(ty-y)*.78;
+   root.style.transform='translate3d('+x+'px,'+y+'px,0)';
+   if(Math.abs(tx-x)>.15||Math.abs(ty-y)>.15) raf=requestAnimationFrame(render);
+ };
+ const move=e=>{
+   tx=e.clientX;ty=e.clientY;
+   if(!raf) raf=requestAnimationFrame(render);
+   root.classList.add('is-visible');
+   const el=e.target.closest?.(interactive);
+   target=el;
+   if(el){
+     const r=el.getBoundingClientRect();
+     const cx=r.left+r.width/2,cy=r.top+r.height/2;
+     root.classList.add('is-locked');
+     root.style.setProperty('--target-w',Math.max(24,Math.min(r.width,260))+'px');
+     root.style.setProperty('--target-h',Math.max(24,Math.min(r.height,110))+'px');
+     const label=(el.getAttribute('aria-label')||el.innerText||el.getAttribute('href')||el.tagName).trim().replace(/\s+/g,' ').slice(0,20);
+     readout.textContent=label+' · '+Math.round(r.width)+'×'+Math.round(r.height);
+   }else{
+     root.classList.remove('is-locked');
+     readout.textContent='X '+String(Math.round(e.clientX)).padStart(4,'0')+' · Y '+String(Math.round(e.clientY)).padStart(4,'0');
+   }
+   lastTarget=target;
+ };
+ const leave=()=>root.classList.remove('is-visible','is-locked');
+ window.addEventListener('pointermove',move,{passive:true});
+ document.documentElement.addEventListener('pointerleave',leave);
+ window.addEventListener('blur',leave);
+})();
+</script>
+
 </body></html>
