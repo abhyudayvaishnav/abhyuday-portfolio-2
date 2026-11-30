@@ -32,7 +32,7 @@ export default async function handler(req, res) {
       bestRank
     });
   } catch (error) {
-    res.setHeader("Cache-Control", "s-maxage=120, stale-while-revalidate=300");
+    res.setHeader("Cache-Control", "s-maxage=60");
     return res.status(200).json({ error: error.message || "Could not load Codeforces statistics" });
   }
 }
