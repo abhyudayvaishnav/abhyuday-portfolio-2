@@ -22,7 +22,7 @@ export default async function handler(req, res) {
     const contestHistory = ratings.result || [];
     const bestRank = contestHistory.reduce((best, item) =>
       best === null || item.rank < best ? item.rank : best, null);
-    res.setHeader("Cache-Control", "s-maxage=900, stale-while-revalidate=3600");
+    res.setHeader("Cache-Control", "s-maxage=60");
     return res.status(200).json({
       rating: user.rating ?? null,
       rank: user.rank ?? null,
