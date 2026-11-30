@@ -451,27 +451,122 @@ body:before{background:linear-gradient(rgba(200,16,46,.055) 1px,transparent 1px)
  .skill-chip,.tag,.button,.repo-item,.terminal a{transition:none!important}
 }
 
+
+/* ===== GALAXY / COSMIC DIMENSION THEME ===== */
+:root{
+ --bg:#070711;--surface:#101020;--surface2:#17172b;--line:#34304f;
+ --ink:#f4f1ff;--muted:#b6b0ca;--soft:#89829f;
+ --accent:#a78bfa;--accent2:#c4b5fd;--red-hot:#8b5cf6;--red-deep:#312e81;
+ --cosmic-blue:#60a5fa;--nebula-pink:#e879f9
+}
+body{background:radial-gradient(ellipse at 50% -12%,rgba(124,58,237,.2),transparent 48%),#070711!important;color:#f4f1ff}
+body:before{background:radial-gradient(1px 1px at 12% 18%,rgba(255,255,255,.55) 50%,transparent 100%),radial-gradient(1px 1px at 72% 32%,rgba(196,181,253,.7) 50%,transparent 100%),radial-gradient(1px 1px at 38% 72%,rgba(255,255,255,.45) 50%,transparent 100%),radial-gradient(2px 2px at 86% 82%,rgba(96,165,250,.55) 50%,transparent 100%),linear-gradient(rgba(167,139,250,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.025) 1px,transparent 1px);background-size:260px 230px,320px 290px,370px 310px,430px 380px,72px 72px,72px 72px}
+.nav{border-bottom-color:rgba(167,139,250,.18)}
+.nav-links{color:#c9c3df}
+.brand,.hero h1,.fact .value,.repo-name,.profile-stat strong{color:#f4f1ff}
+.brand span,.nav-links a:hover,.section-number,.eyebrow,.hero-meta b,.focus-number,.profile-mark,.profile-stat em,.repo-link,.terminal .prompt,.terminal a:hover,.skip-intro:hover{color:var(--accent)}
+.hero-subtitle{color:#e4def8}
+.hero-copy,.section-description,.about-text,.work-card p,.focus-card p,.open-source-copy,.contact-box p{color:#b6b0ca}
+.hero h1 .name-accent{background:linear-gradient(100deg,#ddd6fe 5%,#a78bfa 45%,#60a5fa 75%,#e879f9 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 24px rgba(167,139,250,.2))}
+.pulse{background:#a78bfa;box-shadow:0 0 14px #a78bfa;animation:neonBeat 2s ease-in-out infinite}
+.section{border-top-color:rgba(167,139,250,.16)}
+.facts,.repo-list,.repo-item{border-color:#34304f}
+.work-card,.contact-box{border-color:#48406d;background:linear-gradient(130deg,#171528,#0e0e1c);box-shadow:0 15px 50px rgba(0,0,0,.24)}
+.tag,.skill-chip{border-color:#45406a;background:#17162a;color:#e4def8}
+.focus-card,.profile-card{background:linear-gradient(145deg,#19172d,#10101d);border-color:#393454;box-shadow:0 12px 38px rgba(0,0,0,.24)}
+.focus-card:hover,.profile-card:hover{border-color:#a78bfa;box-shadow:0 18px 45px rgba(124,58,237,.16)}
+.profile-mark{border-color:#5b4b83}
+.terminal{background:#111020;border-color:#45406a;color:#d9d3ed}
+.terminal a{color:#f4f1ff;border-color:#a78bfa}
+.repo-meta,.live-label,.footer{color:#89829f}
+.button{border-color:#45406a;color:#eee9ff;background:#141326}
+.button.primary{background:linear-gradient(110deg,#7c3aed,#a78bfa);border-color:#a78bfa;color:#fff;box-shadow:0 8px 28px rgba(124,58,237,.22)}
+.button:hover{border-color:#c4b5fd;box-shadow:0 10px 30px rgba(124,58,237,.16)}
+.neural-orb:before,.neural-orb:after{background:radial-gradient(circle at 34% 30%,rgba(196,181,253,.48),rgba(124,58,237,.17) 24%,rgba(15,15,35,.35) 55%,transparent 70%);border-color:rgba(167,139,250,.32);box-shadow:inset -18px -18px 45px rgba(0,0,0,.45),inset 0 0 35px rgba(124,58,237,.14),0 0 55px rgba(124,58,237,.13)}
+.orb-ring{border-color:rgba(167,139,250,.48);box-shadow:0 0 18px rgba(124,58,237,.15)}
+.orb-core{background:#17132c;box-shadow:0 0 14px 5px #a78bfa,0 0 45px 15px rgba(124,58,237,.28)}
+.orb-node{background:#c4b5fd;box-shadow:0 0 15px 4px rgba(167,139,250,.48)}
+.hold-button{border-color:rgba(167,139,250,.7);background:linear-gradient(110deg,#21163b,#100e20);color:#f4f1ff;box-shadow:0 0 24px rgba(124,58,237,.16)}
+.hold-button:before{background:linear-gradient(90deg,#6d28d9,#a78bfa,#60a5fa)}
+.hold-button.is-holding span{color:#fff}
+@media(max-width:780px){.nav-links{background:#101020;border-color:#34304f;box-shadow:0 14px 30px rgba(0,0,0,.4)}}
+
+/* Reference-matched cinematic galaxy entrance */
+.galaxy-intro{overflow:hidden;background:#090910!important;isolation:isolate}
+.galaxy-intro:before{display:none}
+.galaxy-intro:after{content:"";position:absolute;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,rgba(76,56,130,.24),transparent 34%),radial-gradient(ellipse at 18% 20%,rgba(49,46,129,.13),transparent 35%),radial-gradient(ellipse at 82% 75%,rgba(91,33,182,.13),transparent 38%);animation:galaxyNebula 18s ease-in-out infinite alternate}
+.galaxy-stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 7% 18%,#ffffff88 50%,transparent 100%),radial-gradient(1px 1px at 18% 78%,#c4b5fd99 50%,transparent 100%),radial-gradient(2px 2px at 82% 24%,#ffffff88 50%,transparent 100%),radial-gradient(1px 1px at 91% 68%,#93c5fd88 50%,transparent 100%),radial-gradient(1px 1px at 62% 88%,#e9d5ff88 50%,transparent 100%);background-size:290px 260px,350px 310px,410px 370px,470px 420px,530px 480px;animation:starDrift 90s linear infinite;opacity:.55}
+.galaxy-grain{position:absolute;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
+.galaxy-intro-inner{position:relative;width:100%;height:100%;max-width:none;display:flex;align-items:center;justify-content:center}
+.galaxy-geometry{position:absolute;width:min(460px,65vw,58vh);aspect-ratio:1;left:50%;top:43%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 34px rgba(167,139,250,.08));animation:geometryFloat 8s ease-in-out infinite}
+.galaxy-geometry svg{width:100%;height:100%;overflow:visible}
+.galaxy-orbit{fill:none;stroke:rgba(196,181,253,.18);stroke-width:1}
+.galaxy-facets{transform-origin:280px 280px;animation:geometrySpin 38s linear infinite}
+.galaxy-facets polygon{fill:rgba(32,30,48,.56);stroke:rgba(224,218,255,.43);stroke-width:1.8;stroke-linejoin:round;transition:fill .5s}
+.galaxy-facets polygon:nth-child(3n){fill:rgba(75,63,112,.2)}
+.galaxy-facets polygon:nth-child(3n+1){fill:rgba(21,21,36,.75)}
+.galaxy-title-wrap{position:relative;z-index:2;margin-top:-2vh;text-align:center;width:min(95vw,1000px);pointer-events:none}
+.galaxy-name{font-family:Inter,Arial,sans-serif;font-size:clamp(42px,7vw,100px);font-weight:800;letter-spacing:-.085em;line-height:1;color:#fff;margin:0;text-shadow:0 8px 35px rgba(0,0,0,.5);white-space:nowrap}
+.galaxy-tagline{font:clamp(9px,1vw,13px) var(--mono);letter-spacing:.34em;color:rgba(235,231,250,.78);margin:18px 0 0;text-transform:uppercase}
+.galaxy-tagline span{color:#a78bfa;padding:0 .65em}
+.galaxy-enter-wrap{position:absolute;bottom:8.5%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;width:max-content;max-width:94vw}
+.galaxy-enter{margin:0;min-width:0;padding:13px 18px;border:0;background:transparent;box-shadow:none;border-radius:0;color:rgba(245,242,255,.82);letter-spacing:.2em;font-size:11px}
+.galaxy-enter:before{display:none}
+.galaxy-enter span{display:flex;align-items:center;gap:13px}
+.galaxy-enter span i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#c4b5fd;box-shadow:0 0 12px #a78bfa;animation:enterPulse 1.8s ease-in-out infinite}
+.galaxy-enter.is-holding{background:linear-gradient(90deg,transparent,rgba(124,58,237,.2),transparent)}
+.galaxy-enter.is-holding:after{content:"";position:absolute;left:0;bottom:0;height:1px;background:#c4b5fd;width:100%;animation:holdProgress .9s linear}
+.galaxy-enter.is-holding span{color:#fff}
+.galaxy-intro .skip-intro{margin:0;color:rgba(190,182,219,.5);font-size:9px;letter-spacing:.16em}
+@keyframes geometrySpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes geometryFloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes galaxyNebula{from{transform:translate3d(-1%,-1%,0) scale(1)}to{transform:translate3d(2%,1%,0) scale(1.08)}}
+@keyframes starDrift{from{background-position:0 0,0 0,0 0,0 0,0 0}to{background-position:290px 260px,-350px 310px,410px -370px,-470px 420px,530px -480px}}
+@keyframes enterPulse{0%,100%{opacity:.5;box-shadow:0 0 5px #a78bfa}50%{opacity:1;box-shadow:0 0 17px #c4b5fd}}
+@keyframes holdProgress{from{width:0}to{width:100%}}
+@media(max-width:600px){
+ .galaxy-geometry{width:min(82vw,48vh);top:42%}
+ .galaxy-name{font-size:clamp(34px,8.5vw,58px);letter-spacing:-.075em}
+ .galaxy-tagline{font-size:8px;letter-spacing:.2em;margin-top:13px}
+ .galaxy-enter-wrap{bottom:7%}
+}
+@media(prefers-reduced-motion:reduce){
+ .galaxy-intro:after,.galaxy-stars,.galaxy-facets,.galaxy-geometry,.galaxy-enter span i{animation:none!important}
+}
+
 </style>
 </head>
 <body>
-<canvas id="splashCursorCanvas" aria-hidden="true"></canvas><div id="swarmCursorMount" aria-hidden="true"></div><div id="rb-crosshair" aria-hidden="true"><span class="rb-crosshair-lines"></span><span class="rb-crosshair-ring"></span><span class="rb-crosshair-center"></span><span class="rb-crosshair-readout">X 0000 · Y 0000</span></div><div class="intro-screen" id="intro">
-  <div class="intro-inner">
-    <div class="intro-overline">A PERSONAL SPACE · ABHYUDAY VAISHNAV</div>
-    <div class="intro-reactor" aria-hidden="true">
-      <span class="reactor-ring reactor-ring-a"></span>
-      <span class="reactor-ring reactor-ring-b"></span>
-      <span class="reactor-ring reactor-ring-c"></span>
-      <span class="reactor-orbit orbit-one"><i></i></span>
-      <span class="reactor-orbit orbit-two"><i></i></span>
-      <span class="reactor-orbit orbit-three"><i></i></span>
-      <span class="reactor-crosshair crosshair-one"></span>
-      <span class="reactor-crosshair crosshair-two"></span>
-      <div class="reactor-core"><span class="intro-mark">AV.</span><i class="reactor-core-light"></i></div>
+<canvas id="splashCursorCanvas" aria-hidden="true"></canvas><div id="swarmCursorMount" aria-hidden="true"></div><div id="rb-crosshair" aria-hidden="true"><span class="rb-crosshair-lines"></span><span class="rb-crosshair-ring"></span><span class="rb-crosshair-center"></span><span class="rb-crosshair-readout">X 0000 · Y 0000</span></div><div class="intro-screen galaxy-intro" id="intro">
+  <div class="galaxy-stars" aria-hidden="true"></div>
+  <div class="galaxy-grain" aria-hidden="true"></div>
+  <div class="intro-inner galaxy-intro-inner">
+    <div class="galaxy-geometry" aria-hidden="true">
+      <svg viewBox="0 0 560 560" role="presentation">
+        <circle class="galaxy-orbit" cx="280" cy="280" r="208"/>
+        <g class="galaxy-facets">
+          <polygon points="112,180 218,80 246,196 151,220"/>
+          <polygon points="218,80 354,52 370,184 246,196"/>
+          <polygon points="354,52 456,142 370,184"/>
+          <polygon points="456,142 472,274 360,258 370,184"/>
+          <polygon points="472,274 400,420 310,352 360,258"/>
+          <polygon points="400,420 214,470 250,340 310,352"/>
+          <polygon points="214,470 112,360 151,220 250,340"/>
+          <polygon points="112,360 96,242 151,220 250,340"/>
+          <polygon points="151,220 246,196 360,258 250,340"/>
+          <polygon points="246,196 370,184 360,258"/>
+          <polygon points="250,340 360,258 310,352"/>
+        </g>
+      </svg>
     </div>
-    <div class="intro-readout"><span>NEURAL INTERFACE / 001</span><span><i></i> SYSTEM ONLINE</span></div>
-    <div class="intro-overline">COMPUTER SCIENCE · AI &amp; ML</div>
-    <button class="hold-button" id="holdButton"><span>HOLD TO INITIALIZE</span></button>
-    <button class="skip-intro" id="skipIntro">SKIP INTRO ↗</button>
+    <div class="galaxy-title-wrap">
+      <h1 class="galaxy-name">Abhyuday Vaishnav</h1>
+      <p class="galaxy-tagline">COMPUTER SCIENCE <span>·</span> CODE <span>·</span> AI &amp; ML</p>
+    </div>
+    <div class="galaxy-enter-wrap">
+      <button class="hold-button galaxy-enter" id="holdButton"><span><i></i> CLICK &amp; HOLD TO ENTER</span></button>
+      <button class="skip-intro" id="skipIntro">SKIP INTRO ↗</button>
+    </div>
   </div>
 </div>
 
