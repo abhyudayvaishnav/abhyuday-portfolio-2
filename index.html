@@ -293,7 +293,7 @@ document.getElementById('refreshStats').addEventListener('click',loadProfiles);l
 
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(hero);
-  canvas.addEventListener("pointermove", movePointer, { passive: true });
+  hero.addEventListener("pointermove", movePointer, { passive: true });
   hero.addEventListener("pointerleave", clearPointer, { passive: true });
   window.addEventListener("resize", resize, { passive: true });
   resize();
