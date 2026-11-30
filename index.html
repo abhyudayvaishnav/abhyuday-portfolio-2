@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090b09">
+<meta name="theme-color" content="#070405">
 <meta name="description" content="Abhyuday Narayan Vaishnav — Computer Science student exploring AI, machine learning, software development and robotics.">
 <title>Abhyuday Narayan Vaishnav — Aspiring AI Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -147,15 +147,168 @@ body{background:radial-gradient(560px circle at var(--pointer-x) var(--pointer-y
  .neural-orb{width:210px;opacity:.14}
 }
 
+
+/* ===== BLACK / CRIMSON NEURAL DIMENSION ===== */
+:root{
+ --bg:#070405;--surface:#12090c;--surface2:#1b0b10;--line:#46202a;
+ --ink:#f7eff1;--muted:#b6a2a7;--soft:#806b71;
+ --accent:#ff2948;--accent2:#ff8a9a;--red-hot:#ff193d;--red-deep:#850d25;
+ --mono:"DM Mono",monospace;--sans:"Manrope",sans-serif
+}
+html{scroll-behavior:smooth}
+body{
+ background:
+  radial-gradient(ellipse at 50% -15%,rgba(151,12,42,.2),transparent 48%),
+  radial-gradient(ellipse at 90% 55%,rgba(90,8,24,.1),transparent 44%),
+  #070405;color:var(--ink)
+}
+body:before{
+ background:linear-gradient(rgba(255,35,68,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,35,68,.035) 1px,transparent 1px);
+ background-size:66px 66px;mask-image:linear-gradient(to bottom,black,transparent 92%)
+}
+::selection{background:#ff2948;color:#130307}
+a{color:inherit}
+.intro-screen{
+ background:radial-gradient(ellipse at 50% 48%,#210710 0%,#0d0508 42%,#050304 100%);
+ overflow:hidden
+}
+.intro-screen:before{
+ opacity:.26;
+ background:linear-gradient(rgba(255,35,68,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,35,68,.09) 1px,transparent 1px);
+ background-size:52px 52px;mask-image:radial-gradient(ellipse at center,black,transparent 78%)
+}
+.intro-screen:after{
+ content:"";position:absolute;inset:-25%;pointer-events:none;opacity:.24;
+ background:conic-gradient(from 0deg,transparent 0 14%,rgba(255,30,62,.22) 17%,transparent 22% 46%,rgba(255,30,62,.14) 50%,transparent 55% 78%,rgba(255,30,62,.17) 82%,transparent 87%);
+ filter:blur(35px);animation:introNebula 24s linear infinite
+}
+.intro-inner{z-index:2;width:min(720px,calc(100% - 36px));display:flex;align-items:center;flex-direction:column}
+.intro-overline{font:10px var(--mono);letter-spacing:2.8px;color:#c7aab1}
+.intro-reactor{position:relative;width:clamp(220px,37vw,350px);aspect-ratio:1;display:grid;place-items:center;margin:18px auto 9px;isolation:isolate}
+.reactor-ring,.reactor-orbit{position:absolute;inset:3%;border-radius:50%;pointer-events:none}
+.reactor-ring{border:1px solid rgba(255,65,92,.32);box-shadow:0 0 22px rgba(255,25,61,.08),inset 0 0 22px rgba(255,25,61,.06)}
+.reactor-ring-a{transform:rotateX(68deg) rotateZ(12deg);animation:reactorSpinA 12s linear infinite}
+.reactor-ring-b{inset:10%;border-style:dashed;border-color:rgba(255,120,139,.45);transform:rotateY(67deg) rotateZ(-28deg);animation:reactorSpinB 17s linear infinite}
+.reactor-ring-c{inset:-5%;border-color:rgba(255,38,74,.2);transform:rotateX(74deg) rotateY(26deg);animation:reactorSpinC 23s linear infinite}
+.reactor-orbit{inset:0;border:1px solid transparent}
+.reactor-orbit i{position:absolute;top:4%;left:50%;width:9px;height:9px;border-radius:50%;background:#ff7186;box-shadow:0 0 10px 3px #ff2948,0 0 28px 8px rgba(255,41,72,.55)}
+.orbit-one{animation:reactorSpinA 8s linear infinite}
+.orbit-two{inset:13%;animation:reactorSpinB 10s linear infinite reverse}
+.orbit-two i{top:auto;bottom:4%;width:6px;height:6px;background:#ffd9df}
+.orbit-three{inset:22%;animation:reactorSpinC 6s linear infinite}
+.orbit-three i{top:48%;left:-3px;width:5px;height:5px}
+.reactor-core{
+ position:relative;width:51%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;overflow:hidden;
+ background:radial-gradient(circle at 33% 25%,#591526 0%,#220912 35%,#090306 78%);
+ border:1px solid rgba(255,116,137,.65);
+ box-shadow:inset 0 0 35px rgba(255,32,67,.2),0 0 28px rgba(255,30,65,.2),0 0 95px rgba(161,10,40,.25);
+ animation:coreBreathe 3.8s ease-in-out infinite
+}
+.reactor-core:before,.reactor-core:after{content:"";position:absolute;inset:9%;border:1px solid rgba(255,83,108,.32);border-radius:50%;transform:rotateX(67deg);animation:reactorSpinA 7s linear infinite}
+.reactor-core:after{inset:18%;transform:rotateY(67deg);animation:reactorSpinB 9s linear infinite reverse}
+.reactor-core .intro-mark{
+ position:relative;z-index:2;margin:0 11px 8px 0;font-size:clamp(65px,12vw,112px);
+ -webkit-text-stroke:1px #ff9aaa;text-shadow:0 0 24px rgba(255,41,72,.48);letter-spacing:-.13em
+}
+.reactor-core-light{position:absolute;width:100%;height:100%;background:linear-gradient(135deg,transparent 36%,rgba(255,52,81,.12),transparent 70%);animation:coreSweep 3.2s ease-in-out infinite}
+.reactor-crosshair{position:absolute;width:115%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,72,99,.38),transparent);top:50%;left:-7.5%}
+.crosshair-two{transform:rotate(90deg)}
+.intro-readout{width:min(350px,86%);display:flex;justify-content:space-between;gap:12px;margin:8px 0 2px;color:#9f737d;font:8px var(--mono);letter-spacing:1px}
+.intro-readout span:last-child{color:#ff7187}
+.intro-readout i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#ff2948;box-shadow:0 0 9px #ff2948;vertical-align:middle;margin-right:5px;animation:neonBeat 1.4s infinite}
+.hold-button{
+ margin-top:24px;border:1px solid rgba(255,91,117,.72);
+ background:linear-gradient(110deg,rgba(78,9,25,.8),rgba(18,5,10,.95));
+ color:#fff0f2;box-shadow:0 0 24px rgba(255,41,72,.12),inset 0 0 18px rgba(255,41,72,.07);
+ border-radius:3px;letter-spacing:2px;min-width:250px;padding:16px 25px
+}
+.hold-button:before{background:linear-gradient(90deg,#a80d2d,#ff2948,#ff7187)}
+.hold-button.is-holding span{color:#fff}
+.skip-intro{color:#8d7078;letter-spacing:1px}
+.nav{border-bottom-color:rgba(255,90,116,.15)}
+.brand span,.nav-links a:hover,.section-number,.eyebrow,.hero-meta b,.focus-number,.profile-mark,.profile-stat em,.repo-link,.terminal .prompt,.terminal a:hover,.skip-intro:hover{color:var(--accent)}
+.nav-links{color:#cbb8bd}
+.pulse{background:var(--accent);box-shadow:0 0 14px #ff2948;animation:neonBeat 2s ease-in-out infinite}
+.hero h1 .name-accent{background:linear-gradient(100deg,#fff5f6 5%,#ff8a9a 48%,#fff0f2 90%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 24px rgba(255,41,72,.16))}
+.hero:before,.hero:after{border-color:rgba(255,45,78,.2);box-shadow:inset 0 0 70px rgba(190,12,45,.08),0 0 70px rgba(190,12,45,.1)}
+.neural-orb:before,.neural-orb:after{background:radial-gradient(circle at 34% 30%,rgba(255,169,182,.32),rgba(160,18,48,.18) 24%,rgba(30,5,12,.2) 55%,transparent 70%);border-color:rgba(255,113,137,.28);box-shadow:inset -18px -18px 45px rgba(0,0,0,.65),inset 0 0 35px rgba(255,60,91,.13),0 0 70px rgba(255,41,72,.13)}
+.neural-orb:after{background:radial-gradient(circle,rgba(255,41,72,.12),transparent 68%);border-color:rgba(255,133,151,.32)}
+.orb-ring{border-color:rgba(255,111,135,.38);box-shadow:0 0 18px rgba(255,41,72,.13)}
+.orb-ring.ring-three{border-color:rgba(255,135,153,.22)}
+.orb-core{background:#ffe4e9;box-shadow:0 0 14px 5px #ff2948,0 0 55px 18px rgba(255,41,72,.38)}
+.orb-node{background:#ffc2cc;box-shadow:0 0 15px 4px rgba(255,41,72,.58)}
+.button{border-color:#57212d;color:#ffeef1}
+.button.primary{background:linear-gradient(110deg,#ff2948,#ff758a);border-color:#ff2948;color:#180308;box-shadow:0 8px 28px rgba(255,41,72,.2)}
+.button:hover{border-color:#ff8799;box-shadow:0 10px 35px rgba(255,41,72,.19)}
+.section{border-top-color:rgba(255,87,113,.13)}
+.section-title{letter-spacing:-.075em}
+.about-text strong{color:#ff7187}
+.facts,.repo-list,.repo-item{border-color:#46202a}
+.fact .value{color:#eadce0}
+.work-card,.contact-box{
+ border-color:#692435;background:linear-gradient(130deg,rgba(38,9,17,.96),rgba(12,5,8,.96));
+ box-shadow:inset 0 1px rgba(255,170,183,.06),0 18px 65px rgba(0,0,0,.2)
+}
+.tag,.skill-chip{border-color:#54212d;background:rgba(28,7,12,.82);color:#f0dce1}
+.focus-card,.profile-card{
+ background:linear-gradient(145deg,rgba(29,9,15,.96),rgba(12,5,9,.97));border-color:#49202a;
+ box-shadow:inset 0 1px rgba(255,170,183,.05),0 12px 40px rgba(0,0,0,.16);
+ transition:border-color .3s,box-shadow .3s,transform .25s
+}
+.focus-card:hover,.profile-card:hover{border-color:#ff405f;box-shadow:0 20px 55px rgba(180,15,48,.16),inset 0 1px rgba(255,170,183,.1)}
+.profile-mark{border-color:#713041}
+.profile-stat strong{color:#fff5f6}
+.terminal{background:rgba(10,3,6,.88);border-color:#54212d}
+.terminal a{border-color:#8a3346}
+.repo-name{color:#f2e6e9}
+.repo-meta{color:#9d858b}
+.reveal{transition:opacity .85s ease,transform .85s cubic-bezier(.2,.75,.2,1),filter .85s ease}
+.focus-card:nth-child(2),.profile-card:nth-child(2){animation:cardDrift 7s ease-in-out infinite 1s}
+.focus-card:nth-child(3),.profile-card:nth-child(3){animation:cardDrift 8s ease-in-out infinite 2s}
+.hero-particles{display:none!important}
+#siteCursorTrail{position:fixed;inset:0;width:100vw;height:100vh;z-index:120;pointer-events:none;display:block}
+@keyframes reactorSpinA{from{transform:rotateX(68deg) rotateZ(0deg)}to{transform:rotateX(68deg) rotateZ(360deg)}}
+@keyframes reactorSpinB{from{transform:rotateY(67deg) rotateZ(0deg)}to{transform:rotateY(67deg) rotateZ(360deg)}}
+@keyframes reactorSpinC{from{transform:rotateX(74deg) rotateY(26deg) rotateZ(0)}to{transform:rotateX(74deg) rotateY(26deg) rotateZ(360deg)}}
+@keyframes coreBreathe{0%,100%{scale:.97;box-shadow:inset 0 0 35px rgba(255,32,67,.2),0 0 28px rgba(255,30,65,.2),0 0 95px rgba(161,10,40,.25)}50%{scale:1.035;box-shadow:inset 0 0 45px rgba(255,32,67,.28),0 0 42px rgba(255,30,65,.3),0 0 120px rgba(161,10,40,.36)}}
+@keyframes coreSweep{0%,100%{transform:rotate(0);opacity:.2}50%{transform:rotate(180deg);opacity:.8}}
+@keyframes introNebula{to{transform:rotate(360deg)}}
+@keyframes neonBeat{0%,100%{opacity:.55;filter:drop-shadow(0 0 3px #ff2948)}50%{opacity:1;filter:drop-shadow(0 0 12px #ff2948)}}
+@keyframes cardDrift{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@media(max-width:780px){
+ .intro-reactor{width:260px}.intro-overline{font-size:9px;letter-spacing:1.8px}
+ .hero:before,.hero:after{border-color:rgba(255,45,78,.18)}
+ .focus-card:nth-child(2),.focus-card:nth-child(3),.profile-card:nth-child(2),.profile-card:nth-child(3){animation:none}
+}
+@media(max-width:500px){
+ .intro-reactor{width:220px}.intro-readout{font-size:7px}.hold-button{min-width:225px;padding:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .intro-screen:after,.reactor-ring,.reactor-orbit,.reactor-core,.reactor-core:before,.reactor-core:after,.reactor-core-light,.pulse,.focus-card,.profile-card{animation:none!important}
+ #siteCursorTrail{display:none}
+}
+
 </style>
 </head>
 <body>
+<canvas id="siteCursorTrail" aria-hidden="true"></canvas>
 <div class="intro-screen" id="intro">
   <div class="intro-inner">
     <div class="intro-overline">A PERSONAL SPACE · ABHYUDAY VAISHNAV</div>
-    <div class="intro-mark">AV.</div>
+    <div class="intro-reactor" aria-hidden="true">
+      <span class="reactor-ring reactor-ring-a"></span>
+      <span class="reactor-ring reactor-ring-b"></span>
+      <span class="reactor-ring reactor-ring-c"></span>
+      <span class="reactor-orbit orbit-one"><i></i></span>
+      <span class="reactor-orbit orbit-two"><i></i></span>
+      <span class="reactor-orbit orbit-three"><i></i></span>
+      <span class="reactor-crosshair crosshair-one"></span>
+      <span class="reactor-crosshair crosshair-two"></span>
+      <div class="reactor-core"><span class="intro-mark">AV.</span><i class="reactor-core-light"></i></div>
+    </div>
+    <div class="intro-readout"><span>NEURAL INTERFACE / 001</span><span><i></i> SYSTEM ONLINE</span></div>
     <div class="intro-overline">COMPUTER SCIENCE · AI &amp; ML</div>
-    <button class="hold-button" id="holdButton"><span>CLICK &amp; HOLD TO ENTER</span></button>
+    <button class="hold-button" id="holdButton"><span>HOLD TO INITIALIZE</span></button>
     <button class="skip-intro" id="skipIntro">SKIP INTRO ↗</button>
   </div>
 </div>
@@ -170,7 +323,7 @@ body{background:radial-gradient(560px circle at var(--pointer-x) var(--pointer-y
 
 <main>
 <section class="shell hero" id="home">
-  <canvas class="hero-particles" id="heroParticles" aria-hidden="true"></canvas>
+  
   <div class="neural-orb" aria-hidden="true"><span class="orb-ring"></span><span class="orb-ring ring-two"></span><span class="orb-ring ring-three"></span><i class="orb-core"></i><i class="orb-node n1"></i><i class="orb-node n2"></i><i class="orb-node n3"></i><i class="orb-node n4"></i></div>
   <div class="hero-main reveal">
     <div class="eyebrow"><i class="pulse"></i> ASPIRING AI ENGINEER <span style="color:var(--soft)">/</span> BANGALORE, INDIA</div>
@@ -264,89 +417,93 @@ function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 document.getElementById('refreshStats').addEventListener('click',loadProfiles);loadProfiles();
 </script>
 
+
+
+
+
+
 <script>
-/* Neural starfield with a smooth electric-blue cursor glow and soft trailing wake. */
+/* Site-wide red ember trail. It follows the path of the cursor; it does not create a glow under the pointer. */
 (() => {
-  const canvas=document.getElementById("heroParticles"),hero=document.getElementById("home");
-  if(!canvas||!hero)return;
-  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const fine=window.matchMedia("(pointer: fine)").matches;
-  if(reduced||!fine){canvas.hidden=true;return;}
+  const canvas=document.getElementById("siteCursorTrail");
+  if(!canvas)return;
+  const motionOK=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer=window.matchMedia("(pointer: fine)").matches;
+  if(!motionOK||!finePointer){canvas.hidden=true;return;}
   const ctx=canvas.getContext("2d",{alpha:true});if(!ctx)return;
-  let width=1,height=1,dpr=1,particles=[],frame=0,lastTime=0;
-  const pointer={x:-1000,y:-1000,tx:-1000,ty:-1000,active:false};
-  const trail=[];
-  const rand=(min,max)=>min+Math.random()*(max-min);
-  const makeParticle=()=>({x:rand(0,width),y:rand(0,height),vx:rand(-.2,.2),vy:rand(-.2,.2),r:rand(.65,1.8),a:rand(.22,.8),phase:rand(0,Math.PI*2)});
+  let w=innerWidth,h=innerHeight,dpr=1,raf=0,last=0,particles=[],path=[];
+  const pointer={x:null,y:null};
+  const random=(a,b)=>a+Math.random()*(b-a);
   function resize(){
-    const r=hero.getBoundingClientRect();width=Math.max(1,r.width);height=Math.max(1,r.height);dpr=Math.min(devicePixelRatio||1,1.6);
-    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-    const count=Math.min(105,Math.max(48,Math.round(width/12)));
-    while(particles.length<count)particles.push(makeParticle());if(particles.length>count)particles.length=count;
+    w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio||1,1.5);
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
   }
-  function onMove(e){const r=canvas.getBoundingClientRect();pointer.tx=e.clientX-r.left;pointer.ty=e.clientY-r.top;pointer.active=true;}
-  function onLeave(){pointer.active=false;}
-  function drawGlow(x,y,radius,alpha){
-    const g=ctx.createRadialGradient(x,y,0,x,y,radius);
-    g.addColorStop(0,"rgba(220,244,255,"+(alpha*.65)+")");
-    g.addColorStop(.12,"rgba(104,202,255,"+(alpha*.45)+")");
-    g.addColorStop(.38,"rgba(57,186,255,"+(alpha*.18)+")");
-    g.addColorStop(1,"rgba(57,186,255,0)");
-    ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fill();
+  function addSpark(x,y,dx,dy){
+    const speed=random(.45,2.4),angle=random(0,Math.PI*2);
+    particles.push({
+      x:x+random(-2,2),y:y+random(-2,2),
+      vx:-dx*random(.015,.095)+Math.cos(angle)*speed,
+      vy:-dy*random(.015,.095)+Math.sin(angle)*speed,
+      life:random(26,58),max:58,size:random(.7,2.5),
+      hue:Math.random()>.28?0:7
+    });
+    if(particles.length>260)particles.splice(0,particles.length-260);
   }
-  function animate(now){
-    const dt=Math.min(2,(now-(lastTime||now))/16.67||1);lastTime=now;ctx.clearRect(0,0,width,height);
-    if(pointer.active){pointer.x+=(pointer.tx-pointer.x)*.19;pointer.y+=(pointer.ty-pointer.y)*.19;trail.unshift({x:pointer.x,y:pointer.y});if(trail.length>16)trail.length=16;}
-    else{trail.length=Math.max(0,trail.length-1);}
-    for(const p of particles){
-      p.x+=p.vx*dt;p.y+=p.vy*dt;p.phase+=.018*dt;
-      if(p.x<-5)p.x=width+5;if(p.x>width+5)p.x=-5;if(p.y<-5)p.y=height+5;if(p.y>height+5)p.y=-5;
-      if(pointer.active){const dx=p.x-pointer.x,dy=p.y-pointer.y,d=Math.hypot(dx,dy);if(d<175&&d>.01){const force=(1-d/175)*.07*dt;p.x+=dx/d*force*18;p.y+=dy/d*force*18;}}
-    }
-    for(let i=0;i<particles.length;i++){
-      const a=particles[i];
-      for(let j=i+1;j<particles.length;j++){
-        const b=particles[j],d=Math.hypot(a.x-b.x,a.y-b.y);
-        if(d<125){ctx.strokeStyle="rgba(85,190,255,"+((1-d/125)*.16)+")";ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
+  function onMove(e){
+    const x=e.clientX,y=e.clientY;
+    if(pointer.x!==null){
+      const dx=x-pointer.x,dy=y-pointer.y,dist=Math.hypot(dx,dy);
+      const steps=Math.min(24,Math.max(1,Math.ceil(dist/7)));
+      for(let i=1;i<=steps;i++){
+        const t=i/steps,px=pointer.x+dx*t,py=pointer.y+dy*t;
+        path.push({x:px,y:py,life:34,max:34});
+        if(i%2===0||dist<10)addSpark(px,py,dx,dy);
+        if(Math.random()>.55)addSpark(px,py,dx,dy);
       }
+    }else{
+      path.push({x,y,life:20,max:20});
     }
-    for(const p of particles){
-      const twinkle=.65+.35*Math.sin(p.phase);
-      ctx.beginPath();ctx.fillStyle="rgba(211,239,255,"+(p.a*twinkle)+")";ctx.shadowColor="rgba(88,190,255,.75)";ctx.shadowBlur=7;ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+    pointer.x=x;pointer.y=y;
+    if(path.length>150)path.splice(0,path.length-150);
+    if(!raf)raf=requestAnimationFrame(draw);
+  }
+  function draw(){
+    raf=0;ctx.clearRect(0,0,w,h);
+    // Draw the fading path as a narrow red energy filament.
+    for(let i=1;i<path.length;i++){
+      const a=path[i-1],b=path[i],fade=Math.min(a.life,b.life)/34;
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+      ctx.lineWidth=.6+fade*2.1;
+      ctx.strokeStyle="rgba(255,35,67,"+(fade*.62)+")";
+      ctx.shadowColor="rgba(255,28,62,"+(fade*.65)+")";
+      ctx.shadowBlur=2+fade*8;ctx.lineCap="round";ctx.stroke();
     }
     ctx.shadowBlur=0;
-    if(trail.length){
-      for(let i=trail.length-1;i>=0;i--){const t=trail[i],fade=1-i/trail.length;drawGlow(t.x,t.y,92+fade*78,fade*.22);}
-      drawGlow(pointer.x,pointer.y,245,.92);
-      drawGlow(pointer.x,pointer.y,105,.68);
-      ctx.beginPath();ctx.arc(pointer.x,pointer.y,2.6,0,Math.PI*2);ctx.fillStyle="rgba(238,250,255,.95)";ctx.shadowColor="#65caff";ctx.shadowBlur=18;ctx.fill();ctx.shadowBlur=0;
+    for(let i=path.length-1;i>=0;i--){path[i].life-=1;if(path[i].life<=0)path.splice(i,1);}
+    // Sparks drift away from the trail, then cool and disappear.
+    for(let i=particles.length-1;i>=0;i--){
+      const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.975;p.vy=p.vy*.975+.018;p.life--;
+      if(p.life<=0){particles.splice(i,1);continue;}
+      const fade=Math.max(0,p.life/p.max);
+      ctx.beginPath();ctx.arc(p.x,p.y,p.size*fade,0,Math.PI*2);
+      ctx.fillStyle=p.hue?"rgba(255,135,112,"+(fade*.78)+")":"rgba(255,63,88,"+(fade*.88)+")";
+      ctx.shadowColor="#ff2948";ctx.shadowBlur=3+fade*8;ctx.fill();
     }
-    frame=requestAnimationFrame(animate);
+    ctx.shadowBlur=0;
+    if(path.length||particles.length)raf=requestAnimationFrame(draw);
   }
-  const ro=new ResizeObserver(resize);ro.observe(hero);hero.addEventListener("pointermove",onMove,{passive:true});hero.addEventListener("pointerleave",onLeave,{passive:true});window.addEventListener("resize",resize,{passive:true});
-  resize();frame=requestAnimationFrame(animate);
-  window.addEventListener("pagehide",()=>{cancelAnimationFrame(frame);ro.disconnect();},{once:true});
+  window.addEventListener("pointermove",onMove,{passive:true});
+  window.addEventListener("resize",resize,{passive:true});
+  resize();
+  window.addEventListener("pagehide",()=>{if(raf)cancelAnimationFrame(raf);},{once:true});
 })();
-</script>
 
-
-<script>
-/* Global cursor spotlight, 3D hero tilt, magnetic controls and tactile cards. */
+/* Keep the interactive depth effects on cards and the hero. */
 (() => {
-  const root=document.documentElement;
   const fine=window.matchMedia("(pointer:fine)").matches;
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(!fine||reduced)return;
-  let pointerFrame=0,lastX=innerWidth/2,lastY=innerHeight/3;
-  window.addEventListener("pointermove",e=>{
-    lastX=e.clientX;lastY=e.clientY;
-    if(pointerFrame)return;
-    pointerFrame=requestAnimationFrame(()=>{
-      root.style.setProperty("--pointer-x",lastX+"px");
-      root.style.setProperty("--pointer-y",lastY+"px");
-      pointerFrame=0;
-    });
-  },{passive:true});
   const hero=document.querySelector(".hero"),heroMain=document.querySelector(".hero-main");
   if(hero&&heroMain){
     hero.addEventListener("pointermove",e=>{
@@ -371,5 +528,4 @@ document.getElementById('refreshStats').addEventListener('click',loadProfiles);l
   });
 })();
 </script>
-
 </body></html>
