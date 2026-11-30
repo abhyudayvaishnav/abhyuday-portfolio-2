@@ -40,6 +40,13 @@ h1{font-size:clamp(53px,9.1vw,105px);letter-spacing:-.075em;line-height:.98;marg
 @media(max-width:780px){.nav{height:68px}.nav-links{display:none;position:absolute;top:67px;right:0;left:0;background:#101410;border:1px solid var(--line);border-radius:7px;padding:17px;flex-direction:column;align-items:flex-start;gap:17px}.nav-links.open{display:flex}.menu-button{display:block}.hero{min-height:0;padding:75px 0}.about-grid,.open-source,.contact-box{grid-template-columns:1fr}.profile-grid{grid-template-columns:1fr 1fr}.section-head{align-items:flex-start;flex-direction:column}.section-description{max-width:580px}.focus-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:500px){.shell{width:calc(100% - 32px)}.hero{padding:65px 0}.hero-meta{gap:14px;margin-top:35px}.section{padding:62px 0}.focus-grid,.profile-grid{grid-template-columns:1fr}.work-card{grid-template-columns:28px 1fr;padding:18px}.fact{grid-template-columns:90px 1fr}.contact-box{padding:21px}.footer{flex-direction:column}.intro-mark{font-size:112px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+
+/* Interactive cursor field — hero only */
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero-main{position:relative;z-index:1}
+.hero-particles{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.92}
+@media(prefers-reduced-motion:reduce){.hero-particles{display:none}}
+
 </style>
 </head>
 <body>
@@ -63,6 +70,7 @@ h1{font-size:clamp(53px,9.1vw,105px);letter-spacing:-.075em;line-height:.98;marg
 
 <main>
 <section class="shell hero" id="home">
+  <canvas class="hero-particles" id="heroParticles" aria-hidden="true"></canvas>
   <div class="hero-main reveal">
     <div class="eyebrow"><i class="pulse"></i> ASPIRING AI ENGINEER <span style="color:var(--soft)">/</span> BANGALORE, INDIA</div>
     <h1>Abhyuday<br><span class="name-accent">Narayan</span><br>Vaishnav.</h1>
@@ -150,4 +158,152 @@ async function loadProfiles(){
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.getElementById('refreshStats').addEventListener('click',loadProfiles);loadProfiles();
 </script>
+
+<script>
+/* Subtle cursor-reactive particles for the opening hero section. */
+(() => {
+  const canvas = document.getElementById("heroParticles");
+  const hero = document.getElementById("home");
+  if (!canvas || !hero) return;
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(pointer: fine)").matches;
+  if (reducedMotion || !finePointer) {
+    canvas.hidden = true;
+    return;
+  }
+
+  const ctx = canvas.getContext("2d", { alpha: true });
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let particles = [];
+  let frame = 0;
+  let pointer = { x: -1000, y: -1000, active: false };
+  let lastTime = 0;
+
+  const makeParticle = () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    vx: (Math.random() - 0.5) * 0.24,
+    vy: (Math.random() - 0.5) * 0.24,
+    radius: 0.8 + Math.random() * 1.7,
+    alpha: 0.25 + Math.random() * 0.5
+  });
+
+  function resize() {
+    const rect = hero.getBoundingClientRect();
+    width = Math.max(1, rect.width);
+    height = Math.max(1, rect.height);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const target = Math.min(72, Math.max(34, Math.round(width / 15)));
+    while (particles.length < target) particles.push(makeParticle());
+    if (particles.length > target) particles.length = target;
+  }
+
+  function movePointer(event) {
+    const rect = canvas.getBoundingClientRect();
+    pointer.x = event.clientX - rect.left;
+    pointer.y = event.clientY - rect.top;
+    pointer.active = true;
+  }
+
+  function clearPointer() {
+    pointer.active = false;
+  }
+
+  function animate(time) {
+    const delta = Math.min(2, (time - (lastTime || time)) / 16.67 || 1);
+    lastTime = time;
+    ctx.clearRect(0, 0, width, height);
+
+    for (const p of particles) {
+      p.x += p.vx * delta;
+      p.y += p.vy * delta;
+
+      if (p.x < -8) p.x = width + 8;
+      if (p.x > width + 8) p.x = -8;
+      if (p.y < -8) p.y = height + 8;
+      if (p.y > height + 8) p.y = -8;
+
+      if (pointer.active) {
+        const dx = p.x - pointer.x;
+        const dy = p.y - pointer.y;
+        const distance = Math.hypot(dx, dy);
+        const influence = 145;
+        if (distance < influence && distance > 0.01) {
+          const force = (1 - distance / influence) * 0.075 * delta;
+          p.x += (dx / distance) * force * 18;
+          p.y += (dy / distance) * force * 18;
+        }
+      }
+    }
+
+    for (let i = 0; i < particles.length; i++) {
+      const a = particles[i];
+      for (let j = i + 1; j < particles.length; j++) {
+        const b = particles[j];
+        const distance = Math.hypot(a.x - b.x, a.y - b.y);
+        if (distance < 112) {
+          const opacity = (1 - distance / 112) * 0.16;
+          ctx.strokeStyle = "rgba(185,255,102," + opacity + ")";
+          ctx.lineWidth = 0.7;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    for (const p of particles) {
+      ctx.beginPath();
+      ctx.fillStyle = "rgba(196,255,133," + p.alpha + ")";
+      ctx.shadowColor = "rgba(185,255,102,.55)";
+      ctx.shadowBlur = 9;
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+
+    if (pointer.active) {
+      const glow = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 155);
+      glow.addColorStop(0, "rgba(185,255,102,.13)");
+      glow.addColorStop(0.45, "rgba(185,255,102,.045)");
+      glow.addColorStop(1, "rgba(185,255,102,0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(pointer.x, pointer.y, 155, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(pointer.x, pointer.y, 13, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(185,255,102,.5)";
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+    }
+
+    frame = requestAnimationFrame(animate);
+  }
+
+  const resizeObserver = new ResizeObserver(resize);
+  resizeObserver.observe(hero);
+  canvas.addEventListener("pointermove", movePointer, { passive: true });
+  hero.addEventListener("pointerleave", clearPointer, { passive: true });
+  window.addEventListener("resize", resize, { passive: true });
+  resize();
+  frame = requestAnimationFrame(animate);
+
+  window.addEventListener("pagehide", () => {
+    cancelAnimationFrame(frame);
+    resizeObserver.disconnect();
+  }, { once: true });
+})();
+</script>
+
 </body></html>
